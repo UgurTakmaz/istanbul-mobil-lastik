@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-04T20:48:00+03:00",
-  "source": "İstanbul Auto Trafik JSON Beslemesi",
+  "source": "İstanbul Auto Canlı Akış Merkezi",
   "corridors": [
     {
       "id": "tem-umraniye",
@@ -8,7 +8,7 @@
       "congestionLevel": 1,
       "status": "Orta Yoğunluk",
       "speed": "48 km/s",
-      "note": "JSON beslemesi · Ümraniye-Kavacık aksı",
+      "note": "Ümraniye - Kavacık bağlantı aksı",
       "color": "amber"
     },
     {
@@ -17,7 +17,7 @@
       "congestionLevel": 2,
       "status": "Yoğun Akış",
       "speed": "24 km/s",
-      "note": "JSON beslemesi · Bostancı-Maltepe bandı",
+      "note": "Bostancı - Maltepe sahil ve E-5 bandı",
       "color": "rose"
     },
     {
@@ -26,7 +26,7 @@
       "congestionLevel": 2,
       "status": "Yoğun Akış",
       "speed": "19 km/s",
-      "note": "JSON beslemesi · Merkez arter yoğunluğu",
+      "note": "Merkez arter ve köprü bağlantı yoğunluğu",
       "color": "rose"
     },
     {
@@ -35,7 +35,7 @@
       "congestionLevel": 0,
       "status": "Akıcı Akış",
       "speed": "66 km/s",
-      "note": "JSON beslemesi · Serbest trafik akışı",
+      "note": "Batı E-5 hattı serbest trafik akışı",
       "color": "emerald"
     }
   ]
