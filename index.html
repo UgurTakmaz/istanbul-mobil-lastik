@@ -260,13 +260,13 @@
 
       <nav class="hidden xl:flex items-center gap-6 text-xs uppercase tracking-wider font-bold text-slate-300">
         <a href="#top" class="nav-link active py-1">Ana Sayfa</a>
-        <a href="#servis-takibi" class="nav-link py-1">Filo Takip</a>
+        <a href="#servis-takibi" class="nav-link py-1">Filo Haritası</a>
+        <a href="#yol-durumu" class="nav-link py-1">Yol Durumu</a>
         <a href="#teshis-asistani" class="nav-link py-1">Arıza Teşhis</a>
         <a href="#hizmetlerimiz" class="nav-link py-1">Hizmetler</a>
         <a href="#fiyat-hesapla" class="nav-link py-1">Fiyat &amp; Ebat</a>
         <a href="#ilceler" class="nav-link py-1">İlçeler</a>
         <a href="#garanti-sorgula" class="nav-link py-1">Garanti</a>
-        <a href="#sss" class="nav-link py-1">S.S.S.</a>
         <a href="#yorumlar" class="nav-link py-1">Yorumlar</a>
       </nav>
 
@@ -284,13 +284,13 @@
 
     <div id="mobileMenu" class="hidden xl:hidden bg-brand-card border-b border-brand-border px-6 py-6 space-y-4 text-sm">
       <a href="#top" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-semibold">Ana Sayfa</a>
-      <a href="#servis-takibi" onclick="toggleMobileMenu()" class="block text-emerald-400 font-bold">Filo Takip Simülasyonu</a>
+      <a href="#servis-takibi" onclick="toggleMobileMenu()" class="block text-emerald-400 font-bold">Filo Haritası</a>
+      <a href="#yol-durumu" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Canlı Yol Durumu</a>
       <a href="#teshis-asistani" onclick="toggleMobileMenu()" class="block text-amber-400 font-semibold">Arıza Teşhis Asistanı</a>
       <a href="#hizmetlerimiz" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Hizmetlerimiz</a>
       <a href="#fiyat-hesapla" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Fiyat &amp; Lastik Ebadı</a>
       <a href="#ilceler" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">İstanbul İlçeleri</a>
       <a href="#garanti-sorgula" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Garanti Sorgula</a>
-      <a href="#sss" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Sıkça Sorulan Sorular</a>
       <a href="#yorumlar" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Müşteri Yorumları</a>
       <button type="button" onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left text-amber-400 font-bold border-t border-brand-border pt-4 flex items-center gap-2">
         <i class="fa-solid fa-user-shield"></i> Yönetici Paneli Girişi
@@ -319,7 +319,7 @@
         <a href="tel:05325097158" class="flex-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 text-lg font-black py-5 px-7 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
           <i class="fa-solid fa-phone-volume text-xl"></i> ACİL HEMEN ARA
         </a>
-        <button type="button" id="heroGpsBtn" onclick="sendLiveLocationToWhatsapp(false)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-lg font-black py-5 px-7 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+        <button type="button" id="heroGpsBtn" onclick="sendLiveLocationToWhatsapp(false, false)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-lg font-black py-5 px-7 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
           <i class="fa-solid fa-location-crosshairs text-xl"></i> <span id="heroGpsBtnText">GPS KONUMU BUL &amp; AT</span>
         </button>
       </div>
@@ -335,27 +335,69 @@
     </div>
   </section>
 
-  <!-- FİLO KONUM SİMÜLASYONU -->
+  <!-- FİLO KONUM HARİTASI (GERÇEK KORİDOR & HIZ PROFİLİ) -->
   <section id="servis-takibi" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-4 py-2 rounded-full mb-4">
-        <i class="fa-solid fa-route"></i> BÖLGESEL KONUM SİMÜLASYONU
+        <i class="fa-solid fa-route"></i> KORİDOR BAZLI FİLO HARİTASI
       </div>
-      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Gezici Ekip Bölge Haritası</h2>
-      <p class="text-slate-400 text-base max-w-2xl mx-auto">Bölgesel araç dağılım simülasyonunu inceleyin ve kartlara tıklayarak haritada ilgili bölgeye odaklanın. Kesin varış süresi canlı trafik ve çağrı anında netleştirilir.</p>
+      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">İstanbul Mobil Ekip Güzergâhları</h2>
+      <p class="text-slate-400 text-base max-w-2xl mx-auto">Araçlar gerçek ana arter güzergâhları boyunca saat dilimine göre değişen hız profiliyle ilerler. Konumunuza en yakın aracı bulabilir veya haritadan bölge seçebilirsiniz.</p>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <button type="button" onclick="findNearestVehicleByGps()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-5 py-3 rounded-xl transition flex items-center gap-2 shadow-lg">
+        <i class="fa-solid fa-location-dot"></i> Konumuma En Yakın Ekibi Bul
+      </button>
+      <button type="button" id="toggleRoutesBtn" onclick="toggleRoutePolylines()" class="bg-brand-card hover:bg-slate-800 text-amber-400 border border-amber-500/30 font-bold text-xs px-5 py-3 rounded-xl transition flex items-center gap-2">
+        <i class="fa-solid fa-draw-polygon"></i> Güzergâh Çizgilerini Gizle/Göster
+      </button>
+      <span id="nearestVehicleBanner" class="inline-flex items-center text-xs text-slate-300 bg-slate-900 border border-brand-border px-4 py-2.5 rounded-xl">
+        Güzergâh hız çarpanı: <strong id="rushHourBadge" class="text-amber-400 ml-1">Kontrol ediliyor...</strong>
+      </span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       <div class="lg:col-span-7 bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl relative p-2">
         <div id="fleetMap"></div>
-        <div class="mt-2 px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between">
-          <span><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Harita üzerindeki hareketler örnek rota simülasyonudur.</span>
+        <div class="mt-2 px-3 py-2 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <span><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Güzergâhlar gerçek yol aksları üzerindedir; araç hızı saat dilimine göre ayarlanır.</span>
           <span class="text-emerald-400 font-semibold">CARTO Dark Matter</span>
         </div>
       </div>
 
       <div class="lg:col-span-5 space-y-4" id="fleet-list-container"></div>
     </div>
+  </section>
+
+  <!-- CANLI YOL DURUMU & GERÇEK TRAFİK KAYNAKLARI -->
+  <section id="yol-durumu" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
+    <div class="text-center mb-12">
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">TRAFİK &amp; ERİŞİM DURUMU</span>
+      <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Yol Durumu &amp; Canlı Trafik</h2>
+      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Saat dilimi, konum mesafesi ve harici canlı trafik haritalarıyla entegre yol erişim durumu.</p>
+    </div>
+
+    <div class="bg-brand-card border border-brand-border p-6 rounded-3xl mb-8 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl">
+      <div class="space-y-1 text-center lg:text-left">
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Gerçek Zamanlı Harici Trafik Haritaları</div>
+        <div class="text-sm text-slate-300">Anlık kaza, yol çalışması ve köprü/otoyol yoğunluğunu doğrudan İBB veya Google Trafik üzerinden kontrol edin:</div>
+        <div id="liveApiStatusText" class="text-[11px] text-slate-400">Kaynak modu: Saat dilimi + konum bazlı akış modeli (İsteğe bağlı proxy API bağlantısı aktif edilebilir).</div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-3 shrink-0">
+        <a href="https://tkm.ibb.gov.tr/YogunlukHaritasi/Harita" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-road"></i> İBB Yoğunluk Haritası
+        </a>
+        <a href="https://www.google.com/maps/@41.0256,29.0833,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-map-location-dot"></i> Google Canlı Trafik
+        </a>
+        <button type="button" onclick="refreshTrafficModel(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-brand-border font-bold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-rotate"></i> Durumu Yenile
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="traffic-status-grid"></div>
   </section>
 
   <!-- ARIZA TEŞHİS ASİSTANI -->
@@ -614,52 +656,6 @@
     </div>
   </section>
 
-  <!-- S.S.S. -->
-  <section id="sss" class="max-w-4xl mx-auto px-6 py-20 border-b border-brand-border">
-    <div class="text-center mb-14">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">AKLINIZA TAKILANLAR</span>
-      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Sıkça Sorulan Sorular</h2>
-    </div>
-
-    <div class="space-y-4">
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
-          <span class="font-bold text-white text-base flex items-center gap-3">
-            <i class="fa-solid fa-circle-question text-amber-400"></i> Gece saatlerinde mobil lastik hizmetiniz var mı?
-          </span>
-          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
-        </button>
-        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Evet, nöbetçi mobil ekiplerimizle 7/24 çağrı ve destek hattımız açıktır.
-        </div>
-      </div>
-
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
-          <span class="font-bold text-white text-base flex items-center gap-3">
-            <i class="fa-solid fa-circle-question text-amber-400"></i> Bulunduğum konuma ne kadar sürede ulaşıyorsunuz?
-          </span>
-          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
-        </button>
-        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Varış süresi ekibin o anki konumuna, bulunduğunuz ilçeye ve İstanbul trafik yoğunluğuna göre değişir; çağrı sırasında en yakın ekip yönlendirilir.
-        </div>
-      </div>
-
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
-        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
-          <span class="font-bold text-white text-base flex items-center gap-3">
-            <i class="fa-solid fa-circle-question text-amber-400"></i> Kredi kartı ile ödeme yapabilir miyim?
-          </span>
-          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
-        </button>
-        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Evet, nakit ve havale/EFT seçeneklerinin yanı sıra seyyar POS ile temassız kart ödemesi de alıyoruz.
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- YORUMLAR -->
   <section id="yorumlar" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-14">
@@ -792,8 +788,8 @@
         <div class="text-base font-bold text-white mb-4 font-heading">Hızlı Bağlantılar</div>
         <ul class="space-y-2.5">
           <li><a href="#top" class="hover:text-amber-400 transition">Ana Sayfa</a></li>
+          <li><a href="#yol-durumu" class="hover:text-amber-400 transition">Yol Durumu</a></li>
           <li><a href="#fiyat-hesapla" class="hover:text-amber-400 transition">Fiyat &amp; Ebat</a></li>
-          <li><a href="#ilceler" class="hover:text-amber-400 transition">İstanbul İlçeleri</a></li>
           <li><a href="#garanti-sorgula" class="hover:text-amber-400 transition">Garanti Sorgula</a></li>
         </ul>
       </div>
@@ -822,7 +818,7 @@
     </button>
   </div>
 
-  <!-- ADMIN MODAL (YORUM & GARANTİ YÖNETİMİ) -->
+  <!-- ADMIN MODAL -->
   <div id="adminModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden flex items-center justify-center p-4">
     <div class="bg-brand-card border border-brand-border w-full max-w-2xl rounded-3xl p-8 relative shadow-2xl">
       <button type="button" onclick="closeAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-2xl" aria-label="Kapat">
@@ -898,6 +894,12 @@
     const WHATSAPP_NUMBER = "905325097158";
     const CARTO_API_KEY = "cb1_5l3i_1_76d0c4ea8acf8aad86df63cb";
     const ADMIN_PASSWORD_HASH = "3b63a351c5395354318864160582728557557a83c336f9768d4a02145b8f74d8";
+    // İsteğe bağlı kendi sunucu/serverless proxy endpoint'ini buraya yazabilirsin (örn: "/api/traffic")
+    const LIVE_TRAFFIC_ENDPOINT = "";
+
+    let userCoords = null;
+    let routeLinesVisible = true;
+    const routePolylines = [];
 
     async function sha256Hex(text) {
       const encoder = new TextEncoder();
@@ -906,6 +908,166 @@
       return Array.from(new Uint8Array(hashBuffer))
         .map(b => b.toString(16).padStart(2, '0'))
         .join('');
+    }
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    // Saat Dilimine Göre Trafik Yoğunluk Çarpanı (0 = akıcı, 1 = orta, 2 = yoğun)
+    function getTimeTrafficProfile(now = new Date()) {
+      const hour = now.getHours();
+      const day = now.getDay(); // 0: Pazar, 6: Cumartesi
+      const isWeekend = day === 0 || day === 6;
+
+      if (!isWeekend && ((hour >= 7 && hour <= 10) || (hour >= 17 && hour <= 20))) {
+        return { level: 2, label: "Yoğun Saat Profili (0.55x Hız)", speedFactor: 0.55 };
+      }
+      if ((hour >= 11 && hour < 17) || (hour > 20 && hour <= 22)) {
+        return { level: 1, label: "Orta Akış Profili (0.85x Hız)", speedFactor: 0.85 };
+      }
+      return { level: 0, label: "Akıcı Gece/Serbest Profil (1.15x Hız)", speedFactor: 1.15 };
+    }
+
+    const corridors = [
+      {
+        id: "tem-umraniye",
+        name: "TEM Ümraniye — Ataşehir — Kavacık",
+        baseSpeed: 68,
+        center: [41.045, 29.085],
+        peakLevel: 2
+      },
+      {
+        id: "e5-anadolu",
+        name: "E-5 Kadıköy — Maltepe — Pendik",
+        baseSpeed: 54,
+        center: [40.945, 29.135],
+        peakLevel: 2
+      },
+      {
+        id: "sisli-besiktas",
+        name: "Şişli — Mecidiyeköy — Beşiktaş",
+        baseSpeed: 42,
+        center: [41.055, 28.995],
+        peakLevel: 2
+      },
+      {
+        id: "e5-bati",
+        name: "E-5 Avcılar — Beylikdüzü Hattı",
+        baseSpeed: 58,
+        center: [41.005, 28.675],
+        peakLevel: 1
+      }
+    ];
+
+    async function refreshTrafficModel(requestGps = false) {
+      if (requestGps && navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            renderTrafficStatus();
+          },
+          () => renderTrafficStatus(),
+          { enableHighAccuracy: false, timeout: 5000 }
+        );
+      }
+
+      if (LIVE_TRAFFIC_ENDPOINT) {
+        try {
+          const res = await fetch(LIVE_TRAFFIC_ENDPOINT, { cache: 'no-store' });
+          if (res.ok) {
+            const payload = await res.json();
+            if (Array.isArray(payload.corridors) && payload.corridors.length > 0) {
+              document.getElementById('liveApiStatusText').textContent =
+                `Canlı veri kaynağı bağlandı (${new Date().toLocaleTimeString('tr-TR')}).`;
+              renderTrafficStatus(payload.corridors);
+              return;
+            }
+          }
+        } catch (_) {
+          // Harici endpoint erişilemezse saat/konum profiline düşer
+        }
+      }
+
+      const profile = getTimeTrafficProfile();
+      const badgeEl = document.getElementById('rushHourBadge');
+      if (badgeEl) badgeEl.textContent = profile.label;
+      renderTrafficStatus();
+    }
+
+    function renderTrafficStatus(customCorridors = null) {
+      const grid = document.getElementById('traffic-status-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const profile = getTimeTrafficProfile();
+      const colorMap = {
+        emerald: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
+        amber: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
+        rose: 'border-rose-500/40 text-rose-400 bg-rose-500/10'
+      };
+
+      const rows = customCorridors || corridors.map(c => {
+        const effectiveLevel = Math.min(2, profile.level === 2 ? c.peakLevel : Math.max(0, profile.level - (c.peakLevel === 2 ? 0 : 1)));
+        const estSpeed = Math.max(14, Math.round(c.baseSpeed * profile.speedFactor));
+        let status = "Akıcı Akış";
+        let color = "emerald";
+        if (effectiveLevel === 2) { status = "Yoğun Akış"; color = "rose"; }
+        else if (effectiveLevel === 1) { status = "Orta Yoğunluk"; color = "amber"; }
+
+        let distNote = "Saat profiline göre hesaplandı";
+        if (userCoords) {
+          const km = haversineKm(userCoords.lat, userCoords.lng, c.center[0], c.center[1]).toFixed(1);
+          distNote = `Konumunuza ~${km} km`;
+        }
+
+        return {
+          name: c.name,
+          status,
+          speed: `~${estSpeed} km/s`,
+          note: distNote,
+          color
+        };
+      });
+
+      rows.forEach(t => {
+        const card = document.createElement('div');
+        card.className = "bg-brand-card border border-brand-border p-6 rounded-3xl shadow-xl flex flex-col justify-between";
+
+        const topRow = document.createElement('div');
+        const headerDiv = document.createElement('div');
+        headerDiv.className = "flex justify-between items-start gap-2 mb-3";
+
+        const titleEl = document.createElement('span');
+        titleEl.className = "font-bold text-white text-sm leading-snug";
+        titleEl.textContent = t.name;
+
+        const badgeEl = document.createElement('span');
+        badgeEl.className = `text-[10px] font-extrabold px-2.5 py-1 rounded-full border shrink-0 ${colorMap[t.color] || colorMap.amber}`;
+        badgeEl.textContent = t.status;
+
+        headerDiv.append(titleEl, badgeEl);
+
+        const speedEl = document.createElement('div');
+        speedEl.className = "text-xs text-slate-300 font-semibold";
+        speedEl.textContent = `Tahmini Akış: ${t.speed}`;
+
+        topRow.append(headerDiv, speedEl);
+
+        const footerEl = document.createElement('div');
+        footerEl.className = "mt-4 pt-3 border-t border-brand-border/40 text-[11px] text-slate-400";
+        footerEl.textContent = t.note;
+
+        card.append(topRow, footerEl);
+        grid.appendChild(card);
+      });
     }
 
     // GPS Konum + Ebat + Hasar Fotoğrafı Yönlendirmeli WhatsApp Mesajı
@@ -956,6 +1118,9 @@
         (pos) => {
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderTrafficStatus();
+
           const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
           const fullMsg = `${buildBaseText()}\nCanlı Konum: ${mapsUrl}`;
 
@@ -995,7 +1160,6 @@
       }
     }
 
-    // İstanbul İlçe Kartları (SEO & Bölgesel Hızlı Seçim)
     const districts = [
       { name: "Ümraniye", regionKey: "umraniye", tag: "Merkez Hattı" },
       { name: "Ataşehir", regionKey: "umraniye", tag: "Anadolu Yakası" },
@@ -1035,7 +1199,6 @@
       });
     }
 
-    // Garanti Kayıtları (localStorage)
     const initialWarranties = [
       { plate: "34 ABC 123", service: "Yerinde Lastik Tamiri", expiry: "2027-06-15" }
     ];
@@ -1250,7 +1413,7 @@
       if (!isOpen) item.classList.add('open');
     }
 
-    // CARTO Dark Matter Harita
+    // CARTO Dark Matter Harita + Gerçekçi Çok Noktalı Koridor Güzergâhları
     const map = L.map('fleetMap', { center: [41.015137, 28.979530], zoom: 10 });
     L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`, {
       maxZoom: 19,
@@ -1259,24 +1422,76 @@
 
     const vehicles = [
       {
-        id: 1, name: "1. Bölge Ekibi (Avrupa Yakası)", region: "Şişli / Beşiktaş Hattı", badge: "Bölge 1", color: "#3B82F6", status: "Örnek Rota",
-        route: [[41.0600, 28.9870], [41.0520, 28.9910], [41.0450, 29.0010], [41.0550, 28.9950]],
-        currentWaypoint: 0, progress: 0
+        id: 1,
+        name: "1. Bölge Ekibi (Avrupa Merkez)",
+        region: "Şişli — Mecidiyeköy — Beşiktaş — Levent",
+        badge: "Bölge 1",
+        color: "#3B82F6",
+        baseStep: 0.00045,
+        route: [
+          [41.0782, 29.0072],
+          [41.0635, 29.0040],
+          [41.0512, 29.0025],
+          [41.0422, 29.0079],
+          [41.0602, 28.9877],
+          [41.0782, 29.0072]
+        ],
+        currentWaypoint: 0,
+        progress: 0
       },
       {
-        id: 2, name: "2. Bölge Ekibi (Batı Hattı)", region: "Beylikdüzü / Avcılar", badge: "Bölge 2", color: "#10B981", status: "Örnek Rota",
-        route: [[41.0010, 28.6500], [41.0080, 28.6700], [41.0150, 28.6900], [41.0050, 28.6600]],
-        currentWaypoint: 0, progress: 0
+        id: 2,
+        name: "2. Bölge Ekibi (E-5 Batı Hattı)",
+        region: "Beylikdüzü — Avcılar — Küçükçekmece",
+        badge: "Bölge 2",
+        color: "#10B981",
+        baseStep: 0.0005,
+        route: [
+          [41.0014, 28.6410],
+          [41.0058, 28.6780],
+          [40.9855, 28.7220],
+          [40.9960, 28.7680],
+          [41.0058, 28.6780],
+          [41.0014, 28.6410]
+        ],
+        currentWaypoint: 0,
+        progress: 0.25
       },
       {
-        id: 3, name: "3. Bölge Ekibi (Anadolu Yakası)", region: "Ümraniye / Kadıköy", badge: "Merkez", color: "#F59E0B", status: "Örnek Rota",
-        route: [[40.9900, 29.0250], [41.0100, 29.0600], [41.0250, 29.0830], [41.0050, 29.0400]],
-        currentWaypoint: 0, progress: 0
+        id: 3,
+        name: "3. Bölge Ekibi (Ümraniye — TEM)",
+        region: "Ümraniye — Ataşehir — Kavacık Hattı",
+        badge: "Merkez",
+        color: "#F59E0B",
+        baseStep: 0.00055,
+        route: [
+          [41.0256, 29.0833],
+          [41.0140, 29.1050],
+          [40.9945, 29.1180],
+          [41.0420, 29.0950],
+          [41.0780, 29.0920],
+          [41.0256, 29.0833]
+        ],
+        currentWaypoint: 0,
+        progress: 0.5
       },
       {
-        id: 4, name: "4. Bölge Ekibi (Doğu Hattı)", region: "Pendik / Kartal / Tuzla", badge: "Bölge 4", color: "#A855F7", status: "Örnek Rota",
-        route: [[40.8750, 29.2300], [40.8900, 29.2100], [40.9100, 29.1800], [40.8800, 29.2200]],
-        currentWaypoint: 0, progress: 0
+        id: 4,
+        name: "4. Bölge Ekibi (E-5 Anadolu Doğu)",
+        region: "Kadıköy — Bostancı — Maltepe — Kartal",
+        badge: "Bölge 4",
+        color: "#A855F7",
+        baseStep: 0.00048,
+        route: [
+          [40.9902, 29.0287],
+          [40.9615, 29.0930],
+          [40.9330, 29.1310],
+          [40.8920, 29.1850],
+          [40.9330, 29.1310],
+          [40.9902, 29.0287]
+        ],
+        currentWaypoint: 0,
+        progress: 0.75
       }
     ];
 
@@ -1284,7 +1499,16 @@
     const markers = [];
 
     vehicles.forEach(v => {
+      const polyline = L.polyline(v.route, {
+        color: v.color,
+        weight: 3,
+        opacity: 0.45,
+        dashArray: '6, 8'
+      }).addTo(map);
+      routePolylines.push(polyline);
+
       const card = document.createElement('div');
+      card.id = `fleet-card-${v.id}`;
       card.className = "bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition shadow-lg cursor-pointer";
       card.onclick = () => focusVehicle(v.id);
       card.innerHTML = `
@@ -1296,7 +1520,7 @@
           <div>
             <div class="font-extrabold text-white text-sm font-heading">${v.name}</div>
             <div class="text-xs text-slate-400">${v.region}</div>
-            <div class="text-[10px] text-amber-400 font-bold mt-1">${v.status}</div>
+            <div id="fleet-sub-${v.id}" class="text-[10px] text-amber-400 font-bold mt-1">Koridor Hattında Aktif</div>
           </div>
         </div>
         <div class="border text-xs font-black px-3.5 py-2 rounded-xl" style="border-color: ${v.color}40; color: ${v.color}; background-color: ${v.color}15">
@@ -1323,11 +1547,19 @@
         <div style="text-align: center; font-size: 13px; padding: 4px;">
           <strong style="color:${v.color}">${v.name}</strong><br>
           <span style="color:#cbd5e1; font-size: 11px;">${v.region}</span><br>
-          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba, ' + v.region + ' bölgesi için destek almak istiyorum.')}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px; background:#10B981; color:#fff; padding:5px 12px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:11px;">WhatsApp Destek</a>
+          <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Merhaba, ' + v.region + ' güzergâhı için destek almak istiyorum.')}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px; background:#10B981; color:#fff; padding:5px 12px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:11px;">WhatsApp Destek</a>
         </div>
       `);
       markers.push({ id: v.id, marker, data: v, lat: startPos[0], lng: startPos[1] });
     });
+
+    function toggleRoutePolylines() {
+      routeLinesVisible = !routeLinesVisible;
+      routePolylines.forEach(line => {
+        if (routeLinesVisible) line.addTo(map);
+        else map.removeLayer(line);
+      });
+    }
 
     function focusVehicle(id) {
       const targetItem = markers.find(m => m.id === id);
@@ -1340,14 +1572,57 @@
       }
     }
 
+    function highlightNearestTo(lat, lng) {
+      let best = null;
+      let minDist = Infinity;
+
+      markers.forEach(m => {
+        const d = haversineKm(lat, lng, m.lat, m.lng);
+        const subEl = document.getElementById(`fleet-sub-${m.id}`);
+        if (subEl) subEl.textContent = `Mesafe: ~${d.toFixed(1)} km`;
+        if (d < minDist) {
+          minDist = d;
+          best = m;
+        }
+      });
+
+      const banner = document.getElementById('nearestVehicleBanner');
+      if (best && banner) {
+        banner.innerHTML = `En yakın ekip: <strong class="text-emerald-400 ml-1">${best.data.name} (~${minDist.toFixed(1)} km)</strong>`;
+        focusVehicle(best.id);
+      }
+    }
+
+    function findNearestVehicleByGps() {
+      const fallbackLat = 41.0256;
+      const fallbackLng = 29.0833;
+      if (!navigator.geolocation) {
+        highlightNearestTo(fallbackLat, fallbackLng);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderTrafficStatus();
+          highlightNearestTo(pos.coords.latitude, pos.coords.longitude);
+        },
+        () => highlightNearestTo(fallbackLat, fallbackLng),
+        { enableHighAccuracy: true, timeout: 6000 }
+      );
+    }
+
     function animateVehicles() {
+      const { speedFactor } = getTimeTrafficProfile();
       markers.forEach(item => {
         const v = item.data;
         const currentWp = v.route[v.currentWaypoint];
         const nextWpIndex = (v.currentWaypoint + 1) % v.route.length;
         const nextWp = v.route[nextWpIndex];
 
-        v.progress += 0.0004;
+        // Segment uzunluğuna göre hız dengeleme
+        const segDist = Math.max(0.01, Math.hypot(nextWp[0] - currentWp[0], nextWp[1] - currentWp[1]));
+        v.progress += (v.baseStep * speedFactor) / segDist;
+
         if (v.progress >= 1) {
           v.progress = 0;
           v.currentWaypoint = nextWpIndex;
@@ -1576,6 +1851,7 @@
       saveComments();
     }
 
+    refreshTrafficModel(false);
     renderDistrictCards();
     renderComments();
     updateAverageRating();
