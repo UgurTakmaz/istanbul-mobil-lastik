@@ -285,7 +285,7 @@
     <div id="mobileMenu" class="hidden xl:hidden bg-brand-card border-b border-brand-border px-6 py-6 space-y-4 text-sm">
       <a href="#top" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-semibold">Ana Sayfa</a>
       <a href="#servis-takibi" onclick="toggleMobileMenu()" class="block text-emerald-400 font-bold">Filo Haritası</a>
-      <a href="#yol-durumu" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Canlı Yol Durumu</a>
+      <a href="#yol-durumu" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Yol Durumu (JSON)</a>
       <a href="#teshis-asistani" onclick="toggleMobileMenu()" class="block text-amber-400 font-semibold">Arıza Teşhis Asistanı</a>
       <a href="#hizmetlerimiz" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Hizmetlerimiz</a>
       <a href="#fiyat-hesapla" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Fiyat &amp; Lastik Ebadı</a>
@@ -335,14 +335,14 @@
     </div>
   </section>
 
-  <!-- FİLO KONUM HARİTASI (GERÇEK KORİDOR & HIZ PROFİLİ) -->
+  <!-- FİLO KONUM HARİTASI -->
   <section id="servis-takibi" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
       <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-4 py-2 rounded-full mb-4">
         <i class="fa-solid fa-route"></i> KORİDOR BAZLI FİLO HARİTASI
       </div>
       <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">İstanbul Mobil Ekip Güzergâhları</h2>
-      <p class="text-slate-400 text-base max-w-2xl mx-auto">Araçlar gerçek ana arter güzergâhları boyunca saat dilimine göre değişen hız profiliyle ilerler. Konumunuza en yakın aracı bulabilir veya haritadan bölge seçebilirsiniz.</p>
+      <p class="text-slate-400 text-base max-w-2xl mx-auto">Araçlar koridor güzergâhları ve JSON yoğunluk seviyesine göre uyarlanan hız profiliyle ilerler. Konumunuza en yakın aracı bulabilir veya haritadan bölge seçebilirsiniz.</p>
     </div>
 
     <div class="flex flex-wrap justify-center gap-3 mb-8">
@@ -353,7 +353,7 @@
         <i class="fa-solid fa-draw-polygon"></i> Güzergâh Çizgilerini Gizle/Göster
       </button>
       <span id="nearestVehicleBanner" class="inline-flex items-center text-xs text-slate-300 bg-slate-900 border border-brand-border px-4 py-2.5 rounded-xl">
-        Güzergâh hız çarpanı: <strong id="rushHourBadge" class="text-amber-400 ml-1">Kontrol ediliyor...</strong>
+        JSON akış durumu: <strong id="rushHourBadge" class="text-amber-400 ml-1">Yükleniyor...</strong>
       </span>
     </div>
 
@@ -361,7 +361,7 @@
       <div class="lg:col-span-7 bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl relative p-2">
         <div id="fleetMap"></div>
         <div class="mt-2 px-3 py-2 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
-          <span><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Güzergâhlar gerçek yol aksları üzerindedir; araç hızı saat dilimine göre ayarlanır.</span>
+          <span><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Araç hızları JSON koridor yoğunluğuna göre dinamik ayarlanır.</span>
           <span class="text-emerald-400 font-semibold">CARTO Dark Matter</span>
         </div>
       </div>
@@ -370,19 +370,19 @@
     </div>
   </section>
 
-  <!-- CANLI YOL DURUMU & GERÇEK TRAFİK KAYNAKLARI -->
+  <!-- YOL DURUMU (GERÇEK JSON BESLEMESİ) -->
   <section id="yol-durumu" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">TRAFİK &amp; ERİŞİM DURUMU</span>
-      <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Yol Durumu &amp; Canlı Trafik</h2>
-      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Saat dilimi, konum mesafesi ve harici canlı trafik haritalarıyla entegre yol erişim durumu.</p>
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">JSON VERİ BESLEMESİ</span>
+      <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Yol Durumu</h2>
+      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Koridor yoğunluk verileri <code class="text-amber-300">traffic-feed.json</code> kaynağından okunur ve harita simülasyonuyla senkronize edilir.</p>
     </div>
 
     <div class="bg-brand-card border border-brand-border p-6 rounded-3xl mb-8 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl">
       <div class="space-y-1 text-center lg:text-left">
-        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Gerçek Zamanlı Harici Trafik Haritaları</div>
-        <div class="text-sm text-slate-300">Anlık kaza, yol çalışması ve köprü/otoyol yoğunluğunu doğrudan İBB veya Google Trafik üzerinden kontrol edin:</div>
-        <div id="liveApiStatusText" class="text-[11px] text-slate-400">Kaynak modu: Saat dilimi + konum bazlı akış modeli (İsteğe bağlı proxy API bağlantısı aktif edilebilir).</div>
+        <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">JSON Besleme Bağlantı Durumu</div>
+        <div id="liveApiStatusText" class="text-sm text-slate-300">JSON beslemesi okunuyor...</div>
+        <div id="liveApiMetaText" class="text-[11px] text-slate-400">Kaynak: ./traffic-feed.json</div>
       </div>
       <div class="flex flex-wrap justify-center gap-3 shrink-0">
         <a href="https://tkm.ibb.gov.tr/YogunlukHaritasi/Harita" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
@@ -391,8 +391,8 @@
         <a href="https://www.google.com/maps/@41.0256,29.0833,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
           <i class="fa-solid fa-map-location-dot"></i> Google Canlı Trafik
         </a>
-        <button type="button" onclick="refreshTrafficModel(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-brand-border font-bold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
-          <i class="fa-solid fa-rotate"></i> Durumu Yenile
+        <button type="button" onclick="loadTrafficJsonFeed(true)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-brand-border font-bold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-rotate"></i> JSON Yenile
         </button>
       </div>
     </div>
@@ -467,7 +467,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80&w=600" alt="Lastik Tamiri" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&amp;fit=crop&amp;q=80&amp;w=600" alt="Lastik Tamiri" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
@@ -490,7 +490,7 @@
 
       <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=600" alt="Yerinde Sıfır Lastik Montajı" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&amp;fit=crop&amp;q=80&amp;w=600" alt="Yerinde Sıfır Lastik Montajı" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
@@ -513,7 +513,7 @@
 
       <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=600" alt="Akü Takviye" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&amp;fit=crop&amp;q=80&amp;w=600" alt="Akü Takviye" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
@@ -652,6 +652,52 @@
       <div id="warrantyResult" class="hidden mt-6 p-6 bg-slate-900 border border-brand-border rounded-2xl">
         <div class="flex items-center gap-2 font-bold text-sm mb-2" id="warrantyTitle"></div>
         <p class="text-slate-300 text-xs leading-relaxed" id="warrantyText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S.S.S. -->
+  <section id="sss" class="max-w-4xl mx-auto px-6 py-20 border-b border-brand-border">
+    <div class="text-center mb-14">
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">AKLINIZA TAKILANLAR</span>
+      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Sıkça Sorulan Sorular</h2>
+    </div>
+
+    <div class="space-y-4">
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+          <span class="font-bold text-white text-base flex items-center gap-3">
+            <i class="fa-solid fa-circle-question text-amber-400"></i> Gece saatlerinde mobil lastik hizmetiniz var mı?
+          </span>
+          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
+          Evet, nöbetçi mobil ekiplerimizle 7/24 çağrı ve destek hattımız açıktır.
+        </div>
+      </div>
+
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+          <span class="font-bold text-white text-base flex items-center gap-3">
+            <i class="fa-solid fa-circle-question text-amber-400"></i> Bulunduğum konuma ne kadar sürede ulaşıyorsunuz?
+          </span>
+          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
+          Varış süresi ekibin o anki konumuna, bulunduğunuz ilçeye ve İstanbul trafik yoğunluğuna göre değişir; çağrı sırasında en yakın ekip yönlendirilir.
+        </div>
+      </div>
+
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+          <span class="font-bold text-white text-base flex items-center gap-3">
+            <i class="fa-solid fa-circle-question text-amber-400"></i> Kredi kartı ile ödeme yapabilir miyim?
+          </span>
+          <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
+        </button>
+        <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
+          Evet, nakit ve havale/EFT seçeneklerinin yanı sıra seyyar POS ile temassız kart ödemesi de alıyoruz.
+        </div>
       </div>
     </div>
   </section>
@@ -894,12 +940,18 @@
     const WHATSAPP_NUMBER = "905325097158";
     const CARTO_API_KEY = "cb1_5l3i_1_76d0c4ea8acf8aad86df63cb";
     const ADMIN_PASSWORD_HASH = "3b63a351c5395354318864160582728557557a83c336f9768d4a02145b8f74d8";
-    // İsteğe bağlı kendi sunucu/serverless proxy endpoint'ini buraya yazabilirsin (örn: "/api/traffic")
-    const LIVE_TRAFFIC_ENDPOINT = "";
+    // Gerçek JSON besleme dosyası veya API endpoint yolu (örn: "./traffic-feed.json" veya "/api/traffic")
+    const LIVE_TRAFFIC_JSON_URL = "./traffic-feed.json";
 
     let userCoords = null;
     let routeLinesVisible = true;
     const routePolylines = [];
+    let corridorSpeedFactors = {
+      "tem-umraniye": 1.0,
+      "e5-anadolu": 0.65,
+      "sisli-besiktas": 0.6,
+      "e5-bati": 1.15
+    };
 
     async function sha256Hex(text) {
       const encoder = new TextEncoder();
@@ -921,123 +973,95 @@
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
-    // Saat Dilimine Göre Trafik Yoğunluk Çarpanı (0 = akıcı, 1 = orta, 2 = yoğun)
-    function getTimeTrafficProfile(now = new Date()) {
-      const hour = now.getHours();
-      const day = now.getDay(); // 0: Pazar, 6: Cumartesi
-      const isWeekend = day === 0 || day === 6;
-
-      if (!isWeekend && ((hour >= 7 && hour <= 10) || (hour >= 17 && hour <= 20))) {
-        return { level: 2, label: "Yoğun Saat Profili (0.55x Hız)", speedFactor: 0.55 };
-      }
-      if ((hour >= 11 && hour < 17) || (hour > 20 && hour <= 22)) {
-        return { level: 1, label: "Orta Akış Profili (0.85x Hız)", speedFactor: 0.85 };
-      }
-      return { level: 0, label: "Akıcı Gece/Serbest Profil (1.15x Hız)", speedFactor: 1.15 };
+    function levelToColor(level) {
+      if (level >= 2) return "rose";
+      if (level === 1) return "amber";
+      return "emerald";
     }
 
-    const corridors = [
-      {
-        id: "tem-umraniye",
-        name: "TEM Ümraniye — Ataşehir — Kavacık",
-        baseSpeed: 68,
-        center: [41.045, 29.085],
-        peakLevel: 2
-      },
-      {
-        id: "e5-anadolu",
-        name: "E-5 Kadıköy — Maltepe — Pendik",
-        baseSpeed: 54,
-        center: [40.945, 29.135],
-        peakLevel: 2
-      },
-      {
-        id: "sisli-besiktas",
-        name: "Şişli — Mecidiyeköy — Beşiktaş",
-        baseSpeed: 42,
-        center: [41.055, 28.995],
-        peakLevel: 2
-      },
-      {
-        id: "e5-bati",
-        name: "E-5 Avcılar — Beylikdüzü Hattı",
-        baseSpeed: 58,
-        center: [41.005, 28.675],
-        peakLevel: 1
-      }
-    ];
+    function levelToLabel(level) {
+      if (level >= 2) return "Yoğun Akış";
+      if (level === 1) return "Orta Yoğunluk";
+      return "Akıcı Akış";
+    }
 
-    async function refreshTrafficModel(requestGps = false) {
+    function levelToSpeedFactor(level) {
+      if (level >= 2) return 0.62;
+      if (level === 1) return 0.9;
+      return 1.2;
+    }
+
+    // Gerçek JSON Beslemesini Oku ve Harita + Kartlarla Senkronize Et
+    async function loadTrafficJsonFeed(requestGps = false) {
+      const statusEl = document.getElementById('liveApiStatusText');
+      const metaEl = document.getElementById('liveApiMetaText');
+      const badgeEl = document.getElementById('rushHourBadge');
+
       if (requestGps && navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-            renderTrafficStatus();
           },
-          () => renderTrafficStatus(),
+          () => {},
           { enableHighAccuracy: false, timeout: 5000 }
         );
       }
 
-      if (LIVE_TRAFFIC_ENDPOINT) {
-        try {
-          const res = await fetch(LIVE_TRAFFIC_ENDPOINT, { cache: 'no-store' });
-          if (res.ok) {
-            const payload = await res.json();
-            if (Array.isArray(payload.corridors) && payload.corridors.length > 0) {
-              document.getElementById('liveApiStatusText').textContent =
-                `Canlı veri kaynağı bağlandı (${new Date().toLocaleTimeString('tr-TR')}).`;
-              renderTrafficStatus(payload.corridors);
-              return;
-            }
-          }
-        } catch (_) {
-          // Harici endpoint erişilemezse saat/konum profiline düşer
-        }
-      }
+      try {
+        const sep = LIVE_TRAFFIC_JSON_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${LIVE_TRAFFIC_JSON_URL}${sep}t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
-      const profile = getTimeTrafficProfile();
-      const badgeEl = document.getElementById('rushHourBadge');
-      if (badgeEl) badgeEl.textContent = profile.label;
-      renderTrafficStatus();
+        const data = await res.json();
+        if (!Array.isArray(data.corridors) || data.corridors.length === 0) {
+          throw new Error("corridors dizisi bulunamadı");
+        }
+
+        const normalized = data.corridors.map((item, idx) => {
+          const level = typeof item.congestionLevel === 'number' ? item.congestionLevel : 1;
+          const id = item.id || `corridor-${idx}`;
+          corridorSpeedFactors[id] = levelToSpeedFactor(level);
+
+          return {
+            id,
+            name: item.name || `Koridor ${idx + 1}`,
+            status: item.status || levelToLabel(level),
+            speed: item.speed || "Bilinmiyor",
+            note: item.note || (data.source ? `Kaynak: ${data.source}` : "JSON beslemesi"),
+            color: item.color || levelToColor(level)
+          };
+        });
+
+        renderTrafficStatus(normalized);
+
+        const updatedLabel = data.updatedAt
+          ? new Date(data.updatedAt).toLocaleString('tr-TR')
+          : new Date().toLocaleTimeString('tr-TR');
+
+        if (statusEl) statusEl.textContent = `JSON beslemesi aktif (${normalized.length} koridor yüklendi).`;
+        if (metaEl) metaEl.textContent = `${data.source || LIVE_TRAFFIC_JSON_URL} · Güncelleme: ${updatedLabel}`;
+        if (badgeEl) badgeEl.textContent = "JSON Senkronize";
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `JSON dosyasına erişilemedi (${LIVE_TRAFFIC_JSON_URL}). Yerel sunucu/hosting'de traffic-feed.json dosyasının mevcut olduğunu kontrol edin.`;
+        }
+        if (metaEl) metaEl.textContent = `Hata detayı: ${err.message}`;
+        if (badgeEl) badgeEl.textContent = "JSON Bekleniyor";
+      }
     }
 
-    function renderTrafficStatus(customCorridors = null) {
+    function renderTrafficStatus(corridorRows = []) {
       const grid = document.getElementById('traffic-status-grid');
       if (!grid) return;
       grid.innerHTML = '';
 
-      const profile = getTimeTrafficProfile();
       const colorMap = {
         emerald: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
         amber: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
         rose: 'border-rose-500/40 text-rose-400 bg-rose-500/10'
       };
 
-      const rows = customCorridors || corridors.map(c => {
-        const effectiveLevel = Math.min(2, profile.level === 2 ? c.peakLevel : Math.max(0, profile.level - (c.peakLevel === 2 ? 0 : 1)));
-        const estSpeed = Math.max(14, Math.round(c.baseSpeed * profile.speedFactor));
-        let status = "Akıcı Akış";
-        let color = "emerald";
-        if (effectiveLevel === 2) { status = "Yoğun Akış"; color = "rose"; }
-        else if (effectiveLevel === 1) { status = "Orta Yoğunluk"; color = "amber"; }
-
-        let distNote = "Saat profiline göre hesaplandı";
-        if (userCoords) {
-          const km = haversineKm(userCoords.lat, userCoords.lng, c.center[0], c.center[1]).toFixed(1);
-          distNote = `Konumunuza ~${km} km`;
-        }
-
-        return {
-          name: c.name,
-          status,
-          speed: `~${estSpeed} km/s`,
-          note: distNote,
-          color
-        };
-      });
-
-      rows.forEach(t => {
+      corridorRows.forEach(t => {
         const card = document.createElement('div');
         card.className = "bg-brand-card border border-brand-border p-6 rounded-3xl shadow-xl flex flex-col justify-between";
 
@@ -1057,7 +1081,7 @@
 
         const speedEl = document.createElement('div');
         speedEl.className = "text-xs text-slate-300 font-semibold";
-        speedEl.textContent = `Tahmini Akış: ${t.speed}`;
+        speedEl.textContent = `Akış Hızı: ${t.speed}`;
 
         topRow.append(headerDiv, speedEl);
 
@@ -1119,7 +1143,6 @@
           const lat = pos.coords.latitude.toFixed(6);
           const lng = pos.coords.longitude.toFixed(6);
           userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          renderTrafficStatus();
 
           const mapsUrl = `https://maps.google.com/?q=${lat},${lng}`;
           const fullMsg = `${buildBaseText()}\nCanlı Konum: ${mapsUrl}`;
@@ -1413,7 +1436,7 @@
       if (!isOpen) item.classList.add('open');
     }
 
-    // CARTO Dark Matter Harita + Gerçekçi Çok Noktalı Koridor Güzergâhları
+    // CARTO Dark Matter Harita
     const map = L.map('fleetMap', { center: [41.015137, 28.979530], zoom: 10 });
     L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`, {
       maxZoom: 19,
@@ -1423,6 +1446,7 @@
     const vehicles = [
       {
         id: 1,
+        corridorId: "sisli-besiktas",
         name: "1. Bölge Ekibi (Avrupa Merkez)",
         region: "Şişli — Mecidiyeköy — Beşiktaş — Levent",
         badge: "Bölge 1",
@@ -1441,6 +1465,7 @@
       },
       {
         id: 2,
+        corridorId: "e5-bati",
         name: "2. Bölge Ekibi (E-5 Batı Hattı)",
         region: "Beylikdüzü — Avcılar — Küçükçekmece",
         badge: "Bölge 2",
@@ -1459,6 +1484,7 @@
       },
       {
         id: 3,
+        corridorId: "tem-umraniye",
         name: "3. Bölge Ekibi (Ümraniye — TEM)",
         region: "Ümraniye — Ataşehir — Kavacık Hattı",
         badge: "Merkez",
@@ -1477,6 +1503,7 @@
       },
       {
         id: 4,
+        corridorId: "e5-anadolu",
         name: "4. Bölge Ekibi (E-5 Anadolu Doğu)",
         region: "Kadıköy — Bostancı — Maltepe — Kartal",
         badge: "Bölge 4",
@@ -1603,7 +1630,6 @@
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-          renderTrafficStatus();
           highlightNearestTo(pos.coords.latitude, pos.coords.longitude);
         },
         () => highlightNearestTo(fallbackLat, fallbackLng),
@@ -1612,14 +1638,13 @@
     }
 
     function animateVehicles() {
-      const { speedFactor } = getTimeTrafficProfile();
       markers.forEach(item => {
         const v = item.data;
+        const speedFactor = corridorSpeedFactors[v.corridorId] || 1.0;
         const currentWp = v.route[v.currentWaypoint];
         const nextWpIndex = (v.currentWaypoint + 1) % v.route.length;
         const nextWp = v.route[nextWpIndex];
 
-        // Segment uzunluğuna göre hız dengeleme
         const segDist = Math.max(0.01, Math.hypot(nextWp[0] - currentWp[0], nextWp[1] - currentWp[1]));
         v.progress += (v.baseStep * speedFactor) / segDist;
 
@@ -1851,7 +1876,7 @@
       saveComments();
     }
 
-    refreshTrafficModel(false);
+    loadTrafficJsonFeed(false);
     renderDistrictCards();
     renderComments();
     updateAverageRating();
