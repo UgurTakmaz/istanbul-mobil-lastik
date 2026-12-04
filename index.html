@@ -857,6 +857,7 @@
 
   <script>
     const WHATSAPP_NUMBER = "905325097158";
+    const CARTO_API_KEY = "cb1_5l3i_1_76d0c4ea8acf8aad86df63cb";
     const ADMIN_PASSWORD_HASH = "3b63a351c5395354318864160582728557557a83c336f9768d4a02145b8f74d8";
 
     async function sha256Hex(text) {
@@ -1097,10 +1098,11 @@
       if (!isOpen) item.classList.add('open');
     }
 
+    // CARTO Dark Matter Harita (API Key Entegreli)
     const map = L.map('fleetMap', { center: [41.015137, 28.979530], zoom: 10 });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer(`https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`, {
       maxZoom: 19,
-      attribution: '&copy; OpenStreetMap &copy; CARTO'
+      attribution: '&copy; OpenStreetMap contributors, &copy; CARTO'
     }).addTo(map);
 
     const vehicles = [
