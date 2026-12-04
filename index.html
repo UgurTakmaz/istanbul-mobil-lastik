@@ -383,7 +383,7 @@
     <div class="text-center mb-12">
       <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">CANLI TRAFİK &amp; ERİŞİM</span>
       <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Yol Durumu</h2>
-      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Ana arterlerdeki güncel trafik akışını takip edebilir veya İBB ve Google canlı trafik haritalarını doğrudan açabilirsiniz.</p>
+      <p class="text-slate-400 text-sm max-w-2xl mx-auto">Ana arterlerdeki güncel trafik akışını takip edebilir veya İBB UYM ve Google canlı trafik haritalarını açabilirsiniz.</p>
     </div>
 
     <div class="bg-brand-card border border-brand-border p-6 rounded-3xl mb-8 flex flex-col lg:flex-row items-center justify-between gap-5 shadow-xl">
@@ -393,8 +393,8 @@
         <div id="liveApiMetaText" class="text-[11px] text-slate-400">Canlı trafik haritalarına tek tıkla erişebilirsiniz.</div>
       </div>
       <div class="flex flex-wrap justify-center gap-3 shrink-0">
-        <a href="https://tkm.ibb.gov.tr/" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
-          <i class="fa-solid fa-road"></i> İBB Yoğunluk Haritası
+        <a href="https://uym.ibb.gov.tr/" target="_blank" rel="noopener noreferrer" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
+          <i class="fa-solid fa-road"></i> İBB UYM &amp; Yoğunluk
         </a>
         <a href="https://www.google.com/maps/@41.0256,29.0833,12z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-4 py-3 rounded-xl transition flex items-center gap-2">
           <i class="fa-solid fa-map-location-dot"></i> Google Canlı Trafik
@@ -1051,7 +1051,7 @@
         if (statusEl) {
           statusEl.textContent = "Bölgesel koridor akış durumu aktif.";
         }
-        if (metaEl) metaEl.textContent = "Canlı yoğunluk için İBB veya Google Trafik haritalarını açabilirsiniz.";
+        if (metaEl) metaEl.textContent = "Canlı yoğunluk için İBB UYM veya Google Trafik haritalarını açabilirsiniz.";
         if (badgeEl) badgeEl.textContent = "Standart Akış";
       }
     }
