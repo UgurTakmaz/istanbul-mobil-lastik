@@ -3,7 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İstanbul Auto 7/24 Mobil Yol Yardım & Premium Auto Servis</title>
+  <title>İstanbul Auto 7/24 Mobil Yol Yardım &amp; Oto Servis</title>
+  <meta name="description" content="İstanbul genelinde 7/24 mobil lastik tamiri, yerinde lastik değişimi, akü takviye ve oto çekici hizmeti. Ümraniye merkezli nöbetçi ekiplerle hızlı müdahale.">
+  <meta property="og:title" content="İstanbul Auto 7/24 Mobil Yol Yardım &amp; Oto Servis">
+  <meta property="og:description" content="Yolda kaldığınızda konum atın; mobil lastik, akü takviye ve çekici ekiplerimiz hızlıca yanınızda olsun.">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "İstanbul Auto 7/24 Mobil Yol Yardım",
+    "telephone": "+905325097158",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Ümraniye",
+      "addressRegion": "İstanbul",
+      "addressCountry": "TR"
+    },
+    "openingHours": "Mo-Su 00:00-23:59"
+  }
+  </script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -37,11 +57,6 @@
               goldLight: '#FDE68A',
               emerald: '#10B981'
             }
-          },
-          boxShadow: {
-            'gold-glow': '0 0 35px rgba(245, 158, 11, 0.25)',
-            'emerald-glow': '0 0 35px rgba(16, 185, 129, 0.25)',
-            'glass': '0 10px 40px rgba(0, 0, 0, 0.6)'
           }
         }
       }
@@ -67,76 +82,73 @@
     }
 
     .hero-bg {
-      background: linear-gradient(to bottom, rgba(1, 2, 4, 0.82), rgba(1, 2, 4, 0.98)), 
+      background: linear-gradient(to bottom, rgba(1, 2, 4, 0.84), rgba(1, 2, 4, 0.98)),
                   url('https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=1920');
       background-size: cover;
       background-position: center;
-      background-attachment: fixed;
     }
 
-    /* Leaflet Harita Karanlık Gece Filtresi */
     #fleetMap {
       width: 100%;
-      height: 600px;
-      border-radius: 1.5rem;
+      height: 580px;
+      border-radius: 1.25rem;
     }
-    .leaflet-tile {
-      filter: brightness(0.6) invert(1) contrast(2.2) hue-rotate(200deg) saturate(0.3) brightness(0.7);
-    }
+
     .leaflet-popup-content-wrapper {
       background: #0B111E !important;
       color: #E2E8F0 !important;
       border: 1px solid #172238;
       border-radius: 16px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
       padding: 4px;
     }
+
     .leaflet-popup-tip {
       background: #0B111E !important;
     }
 
-    /* Harita Marker Efektleri */
     .vehicle-marker-badge {
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.3s ease;
     }
+
     .car-icon-box {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       color: white;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
       border: 2px solid #010204;
-      transition: all 0.3s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .car-icon-box.active-focused {
-      transform: scale(1.3);
-      box-shadow: 0 0 40px rgba(16, 185, 129, 0.9);
+      transform: scale(1.25);
+      box-shadow: 0 0 32px rgba(16, 185, 129, 0.85);
       border-color: #10B981;
     }
 
     .time-badge {
       font-size: 10px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
       color: white;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
       white-space: nowrap;
       margin-bottom: 4px;
     }
 
-    /* Navigasyon Link Animasyonları */
     .nav-link {
       position: relative;
-      transition: color 0.3s ease;
+      transition: color 0.25s ease;
       white-space: nowrap;
     }
+
     .nav-link::after {
       content: '';
       position: absolute;
@@ -145,55 +157,48 @@
       width: 0;
       height: 2px;
       background: #F59E0B;
-      transition: all 0.3s ease;
+      transition: all 0.25s ease;
       transform: translateX(-50%);
       border-radius: 2px;
     }
-    .nav-link:hover::after, .nav-link.active::after {
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
       width: 100%;
     }
+
     .nav-link.active {
       color: #F59E0B;
     }
 
-    /* S.S.S Accordion Animasyonları */
     .faq-answer {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+      transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
       opacity: 0;
     }
+
     .faq-item.open .faq-answer {
       max-height: 400px;
       opacity: 1;
-      padding-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
       padding-top: 0.75rem;
     }
+
     .faq-item.open .faq-icon {
       transform: rotate(180deg);
       color: #F59E0B;
     }
 
-    /* Yıldız Derecelendirme */
     .star-rating i {
       cursor: pointer;
       transition: transform 0.2s ease, color 0.2s ease;
     }
-    .star-rating i:hover { transform: scale(1.35) rotate(10deg); }
 
-    /* Toast Bildirim Animasyonu */
-    @keyframes slideInUp {
-      from { transform: translateY(100%) scale(0.9); opacity: 0; }
-      to { transform: translateY(0) scale(1); opacity: 1; }
+    .star-rating i:hover {
+      transform: scale(1.25);
     }
-    @keyframes slideOutDown {
-      from { transform: translateY(0) scale(1); opacity: 1; }
-      to { transform: translateY(100%) scale(0.9); opacity: 0; }
-    }
-    .toast-enter { animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .toast-exit { animation: slideOutDown 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
 
-    /* Özel Scrollbar */
     ::-webkit-scrollbar { width: 8px; }
     ::-webkit-scrollbar-track { background: #010204; }
     ::-webkit-scrollbar-thumb { background: #172238; border-radius: 4px; }
@@ -202,13 +207,13 @@
 </head>
 <body id="top" class="antialiased selection:bg-amber-500 selection:text-slate-950">
 
-  <!-- TOP BAR (ÜST BİLGİ ŞERİDİ) -->
+  <!-- TOP BAR -->
   <div class="bg-[#000102] border-b border-brand-border/60 text-xs py-2.5 px-6 hidden xl:block relative z-50">
     <div class="max-w-[1500px] mx-auto flex justify-between items-center text-slate-400">
       <div class="flex items-center gap-8">
         <span class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <strong class="text-slate-200">7/24 Nöbetçi Mobil Filo:</strong> Ümraniye, Kadıköy, Şişli & Tüm Hatlar
+          <strong class="text-slate-200">7/24 Nöbetçi Mobil Filo:</strong> Ümraniye, Kadıköy, Şişli &amp; Tüm Hatlar
         </span>
         <span class="flex items-center gap-2">
           <i class="fa-solid fa-credit-card text-amber-400"></i> Kapıda Temassız Kredi Kartı POS
@@ -223,19 +228,17 @@
           <i class="fa-solid fa-user-shield text-amber-400"></i> Yönetici Paneli
         </button>
         <a href="tel:05325097158" class="text-amber-400 font-extrabold hover:text-white transition flex items-center gap-2">
-          <i class="fa-solid fa-phone-volume animate-bounce"></i> 0532 509 71 58
+          <i class="fa-solid fa-phone-volume"></i> 0532 509 71 58
         </a>
       </div>
     </div>
   </div>
 
-  <!-- HEADER / NAVİGASYON (SIKIŞIKLIK TAMAMEN GİDERİLDİ - DÜZELTİLDİ) -->
-  <header class="bg-brand-dark/95 backdrop-blur-2xl border-b border-brand-border sticky top-0 z-40 shadow-2xl">
+  <!-- HEADER -->
+  <header class="bg-brand-dark/95 backdrop-blur-xl border-b border-brand-border sticky top-0 z-40 shadow-2xl">
     <div class="max-w-[1500px] mx-auto px-6 py-4 flex justify-between items-center gap-6">
-      
-      <!-- LOGO -->
       <a href="#top" class="flex items-center gap-3.5 shrink-0 group">
-        <div class="w-11 h-11 bg-gradient-to-tr from-[#B45309] via-[#F59E0B] to-[#FFFBEB] text-slate-950 rounded-2xl flex items-center justify-center font-black text-2xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition transform">
+        <div class="w-11 h-11 bg-gradient-to-tr from-[#B45309] via-[#F59E0B] to-[#FFFBEB] text-slate-950 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg group-hover:scale-105 transition">
           <i class="fa-solid fa-truck-monster"></i>
         </div>
         <div>
@@ -244,172 +247,157 @@
         </div>
       </a>
 
-      <!-- MASAÜSTÜ NAVİGASYON (GENİŞ NEFES ALAN ARALIKLAR - TAŞMA YAPMAZ) -->
       <nav class="hidden xl:flex items-center gap-7 text-xs uppercase tracking-wider font-bold text-slate-300">
         <a href="#top" class="nav-link active py-1">Ana Sayfa</a>
-        <a href="#servis-takibi" class="nav-link py-1 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Takip
-        </a>
+        <a href="#servis-takibi" class="nav-link py-1">Filo Takip</a>
         <a href="#traffik-durumu" class="nav-link py-1">Yol Durumu</a>
         <a href="#teshis-asistani" class="nav-link py-1">Arıza Teşhis</a>
         <a href="#hizmetlerimiz" class="nav-link py-1">Hizmetler</a>
         <a href="#fiyat-hesapla" class="nav-link py-1">Fiyat Hesapla</a>
         <a href="#garanti-sorgula" class="nav-link py-1">Garanti</a>
         <a href="#sss" class="nav-link py-1">S.S.S.</a>
-        <a href="#yorumlar" class="nav-link py-1">Değerlendirmeler</a>
+        <a href="#yorumlar" class="nav-link py-1">Yorumlar</a>
       </nav>
 
-      <!-- İLETİŞİM AKSİYON BUTONU (KOMPAKT & TAŞMA YAPMAYAN YAPI) -->
       <div class="flex items-center gap-4 shrink-0">
-        <a href="tel:05325097158" class="hidden sm:flex bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-5 py-3 rounded-2xl transition duration-300 items-center gap-2 text-xs shadow-lg shadow-amber-500/20 hover:scale-105">
-          <i class="fa-solid fa-phone text-sm animate-pulse"></i> 
+        <a href="tel:05325097158" class="hidden sm:flex bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black px-5 py-3 rounded-2xl transition items-center gap-2 text-xs shadow-lg">
+          <i class="fa-solid fa-phone text-sm"></i>
           <span>ACİL ARA (0532 509 71 58)</span>
         </a>
-        
-        <!-- Mobil Menü Butonu -->
-        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden text-slate-300 hover:text-amber-400 text-2xl p-2.5 focus:outline-none rounded-xl bg-brand-card border border-brand-border">
+
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="xl:hidden text-slate-300 hover:text-amber-400 text-xl p-2.5 rounded-xl bg-brand-card border border-brand-border" aria-label="Menüyü Aç">
           <i class="fa-solid fa-bars" id="menuIcon"></i>
         </button>
       </div>
     </div>
 
-    <!-- MOBİL MENÜ DROPDOWN -->
-    <div id="mobileMenu" class="hidden xl:hidden bg-brand-card border-b border-brand-border px-6 py-6 space-y-4 text-sm backdrop-blur-2xl">
+    <div id="mobileMenu" class="hidden xl:hidden bg-brand-card border-b border-brand-border px-6 py-6 space-y-4 text-sm">
       <a href="#top" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-semibold">Ana Sayfa</a>
-      <a href="#servis-takibi" onclick="toggleMobileMenu()" class="block text-emerald-400 font-bold flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Canlı Servis Takibi
-      </a>
+      <a href="#servis-takibi" onclick="toggleMobileMenu()" class="block text-emerald-400 font-bold">Filo Takip Simülasyonu</a>
       <a href="#traffik-durumu" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">İstanbul Yol Durumu</a>
       <a href="#teshis-asistani" onclick="toggleMobileMenu()" class="block text-amber-400 font-semibold">Arıza Teşhis Asistanı</a>
       <a href="#hizmetlerimiz" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Hizmetlerimiz</a>
-      <a href="#fiyat-hesapla" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Fiyat Hesaplama Simülatörü</a>
+      <a href="#fiyat-hesapla" onclick="toggleMobileMenu()" class="block text-amber-400 font-bold">Fiyat Hesaplama</a>
       <a href="#garanti-sorgula" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Garanti Sorgula</a>
       <a href="#sss" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Sıkça Sorulan Sorular</a>
       <a href="#yorumlar" onclick="toggleMobileMenu()" class="block text-slate-200 hover:text-amber-400 font-medium">Müşteri Yorumları</a>
       <button onclick="toggleMobileMenu(); openAdminModal();" class="w-full text-left text-amber-400 font-bold border-t border-brand-border pt-4 flex items-center gap-2">
-        <i class="fa-solid fa-user-shield"></i> Admin Paneli Girişi
+        <i class="fa-solid fa-user-shield"></i> Yönetici Paneli Girişi
       </button>
     </div>
   </header>
 
   <!-- HERO SECTION -->
-  <section id="hero-section" class="hero-bg py-24 md:py-36 border-b border-brand-border text-center relative overflow-hidden">
+  <section id="hero-section" class="hero-bg py-24 md:py-32 border-b border-brand-border text-center relative overflow-hidden">
     <div class="max-w-5xl mx-auto px-6 relative z-10">
-      <div class="inline-flex items-center gap-3 bg-brand-card/90 border border-brand-border text-amber-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-full mb-8 backdrop-blur shadow-2xl">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-        Ümraniye & Tüm İstanbul Bölgelerinde 12 Gezici Ekibimiz Sahada
+      <div class="inline-flex items-center gap-3 bg-brand-card/90 border border-brand-border text-amber-400 text-xs md:text-sm font-bold px-5 py-2.5 rounded-full mb-8 shadow-2xl">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        Ümraniye Merkezli Mobil Ekipler — 7/24 kesintisiz Destek
       </div>
-      
+
       <h1 class="text-4xl md:text-7xl font-black mb-8 leading-tight tracking-tight text-white font-heading">
         Yolda Mı Kaldınız? <br>
         <span class="gold-gradient-text">7/24 Yerinde Mobil Yol Yardım</span>
       </h1>
-      
-      <p class="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto mb-12 leading-relaxed font-light drop-shadow">
-        Yerinde lastik değişimi, acil oto tamir, çekici, akü takviyesi ve bilgisayarlı arıza tespiti. Konum atın, nöbetçi ustalarımız ortalama 15-25 dakikada yanınızda olsun.
+
+      <p class="text-slate-300 text-lg md:text-2xl max-w-3xl mx-auto mb-12 leading-relaxed font-light">
+        Yerinde lastik tamiri ve değişimi, akü takviye, acil müdahale ve çekici desteği. Konum paylaşın, size en yakın ekibimizle hızlıca iletişime geçelim.
       </p>
 
       <div class="flex flex-col sm:flex-row gap-5 max-w-xl mx-auto mb-12">
-        <a href="tel:05325097158" class="flex-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 text-xl font-black py-5 px-8 rounded-2xl shadow-xl shadow-amber-500/20 transition transform hover:-translate-y-1 flex items-center justify-center gap-3 border border-amber-300">
-          <i class="fa-solid fa-phone-volume text-2xl animate-bounce"></i> ACİL HEMEN ARA
+        <a href="tel:05325097158" class="flex-1 bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 text-xl font-black py-5 px-8 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+          <i class="fa-solid fa-phone-volume text-xl"></i> ACİL HEMEN ARA
         </a>
-        <a href="https://wa.me/905325097158?text=Merhaba,%20bulunduğum%20konuma%20acil%20mobil%20ekip%20istiyorum." target="_blank" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-black py-5 px-8 rounded-2xl shadow-xl shadow-emerald-600/20 transition transform hover:-translate-y-1 flex items-center justify-center gap-3 border border-emerald-400">
-          <i class="fa-brands fa-whatsapp text-3xl"></i> WHATSAPP KONUM AT
+        <a href="https://wa.me/905325097158?text=Merhaba%2C%20bulundugum%20konuma%20acil%20mobil%20ekip%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-black py-5 px-8 rounded-2xl shadow-xl transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+          <i class="fa-brands fa-whatsapp text-2xl"></i> WHATSAPP KONUM AT
         </a>
       </div>
 
       <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto pt-8 border-t border-brand-border/60 text-xs text-slate-400">
-        <div class="flex items-center justify-center gap-2.5 bg-brand-card/40 p-3.5 rounded-xl border border-brand-border/40"><i class="fa-solid fa-bolt text-amber-400 text-base"></i> Ortalama 20 Dk Ulaşım</div>
-        <div class="flex items-center justify-center gap-2.5 bg-brand-card/40 p-3.5 rounded-xl border border-brand-border/40"><i class="fa-solid fa-credit-card text-amber-400 text-base"></i> Kapıda Temassız POS</div>
-        <div class="flex items-center justify-center gap-2.5 bg-brand-card/40 p-3.5 rounded-xl border border-brand-border/40"><i class="fa-solid fa-shield-check text-amber-400 text-base"></i> 1 Yıl Garantili İşçilik</div>
-        <div class="flex items-center justify-center gap-2.5 bg-brand-card/40 p-3.5 rounded-xl border border-brand-border/40"><i class="fa-solid fa-clock text-amber-400 text-base"></i> 7/24 Nöbetçi Ustalar</div>
+        <div class="flex items-center justify-center gap-2.5 bg-brand-card/50 p-3.5 rounded-xl border border-brand-border/50"><i class="fa-solid fa-bolt text-amber-400 text-base"></i> Bölgeye Göre Hızlı Sevk</div>
+        <div class="flex items-center justify-center gap-2.5 bg-brand-card/50 p-3.5 rounded-xl border border-brand-border/50"><i class="fa-solid fa-credit-card text-amber-400 text-base"></i> Kapıda Temassız POS</div>
+        <div class="flex items-center justify-center gap-2.5 bg-brand-card/50 p-3.5 rounded-xl border border-brand-border/50"><i class="fa-solid fa-shield-check text-amber-400 text-base"></i> 1 Yıl Garantili İşçilik</div>
+        <div class="flex items-center justify-center gap-2.5 bg-brand-card/50 p-3.5 rounded-xl border border-brand-border/50"><i class="fa-solid fa-clock text-amber-400 text-base"></i> 7/24 Nöbetçi Destek</div>
       </div>
     </div>
   </section>
 
-  <!-- CANLI SERVİS TAKİBİ (SMOOTH REALISTIC LERP ENGINE & FLYTO FIX) -->
-  <section id="servis-takibi" class="max-w-[1500px] mx-auto px-6 py-24 border-b border-brand-border">
+  <!-- FİLO KONUM SİMÜLASYONU -->
+  <section id="servis-takibi" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
-      <div class="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold px-4 py-2 rounded-full mb-4">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span> GPS CANLI TELEMETRİ & YÖN SİMÜLASYONU
+      <div class="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold px-4 py-2 rounded-full mb-4">
+        <i class="fa-solid fa-route"></i> BÖLGESEL KONUM SİMÜLASYONU
       </div>
-      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Gezici Filo Canlı Takip</h2>
-      <p class="text-slate-400 text-base max-w-2xl mx-auto">Nöbetçi servis araçlarımızın gerçek rotalarını, anlık hızlarını ve tahmini varış sürelerini canlı izleyin. İlgili araca basarak haritada odaklanabilirsiniz.</p>
+      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Gezici Ekip Bölge Haritası</h2>
+      <p class="text-slate-400 text-base max-w-2xl mx-auto">Bölgesel araç dağılım simülasyonunu inceleyin ve kartlara tıklayarak haritada ilgili bölgeye odaklanın. Kesin varış süresi canlı trafik ve çağrı anında netleştirilir.</p>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-      <!-- HARİTA -->
       <div class="lg:col-span-7 bg-brand-card border border-brand-border rounded-3xl overflow-hidden shadow-2xl relative p-2">
         <div id="fleetMap"></div>
-        <div class="absolute top-6 left-6 z-[400] bg-brand-dark/95 border border-brand-border backdrop-blur-md px-4 py-2.5 rounded-xl text-xs flex items-center gap-3 text-slate-200 shadow-2xl">
-          <i class="fa-solid fa-satellite-dish text-emerald-400 animate-pulse text-sm"></i>
-          <span>GPS Canlı Konum Aktif (Realistic Smooth Speed)</span>
+        <div class="mt-2 px-3 py-2 text-[11px] text-slate-400 flex items-center justify-between">
+          <span><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Harita üzerindeki hareketler örnek rota simülasyonudur.</span>
+          <span class="text-emerald-400 font-semibold">İstanbul Bölge Görünümü</span>
         </div>
       </div>
 
-      <!-- ARAÇ LİSTESİ -->
-      <div class="lg:col-span-5 space-y-4" id="fleet-list-container">
-        <!-- JS dinamik besler -->
-      </div>
+      <div class="lg:col-span-5 space-y-4" id="fleet-list-container"></div>
     </div>
   </section>
 
-  <!-- YOL VE TRAFİK DURUMU -->
-  <section id="traffik-durumu" class="max-w-[1500px] mx-auto px-6 py-24 border-b border-brand-border">
+  <!-- YOL DURUMU -->
+  <section id="traffik-durumu" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">ANLIK ŞEHİR ANALİZİ</span>
-      <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Acil Yol & Yoğunluk Durumu</h2>
-      <p class="text-slate-400 text-sm">Ana arterlerdeki yoğunluğa göre mobil ekiplerimizin konumlanma süreleri.</p>
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">BÖLGESEL GÖZLEM</span>
+      <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">İstanbul Ana Arter Durum Özeti</h2>
+      <p class="text-slate-400 text-sm">Örnek yoğunluk senaryoları; gerçek zamanlı trafik akışı çağrı sırasında kontrol edilir.</p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="traffic-status-grid">
-      <!-- JS Dinamik Besler -->
-    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="traffic-status-grid"></div>
   </section>
 
   <!-- ARIZA TEŞHİS ASİSTANI -->
-  <section id="teshis-asistani" class="max-w-[1500px] mx-auto px-6 py-24 border-b border-brand-border">
+  <section id="teshis-asistani" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-14">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">AKILLI TEŞHİS MODÜLÜ</span>
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">HIZLI YÖNLENDİRME</span>
       <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Aracınızdaki Sorun Nedir?</h2>
-      <p class="text-slate-400 text-sm max-w-xl mx-auto">Aşağıdaki semptomlardan birini seçerek en doğru acil müdahale adımını ve tahmini maliyetini öğrenin.</p>
+      <p class="text-slate-400 text-sm max-w-xl mx-auto">Yaşadığınız durumu seçerek ilk güvenlik adımını ve uygun servis yönlendirmesini görün.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6" id="diagnostic-grid">
-      <div onclick="selectDiagnostic('battery')" class="diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1.5 shadow-xl">
+      <button type="button" onclick="selectDiagnostic('battery')" class="text-left diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1 shadow-xl">
         <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-car-battery"></i></div>
-        <h4 class="font-bold text-white text-lg mb-2">Marş Basmıyor / Tık Sesi</h4>
+        <h3 class="font-bold text-white text-lg mb-2 font-heading">Marş Basmıyor / Tık Sesi</h3>
         <p class="text-slate-400 text-xs leading-relaxed">Farlar zayıf yanıyor veya gösterge ışıkları titriyor.</p>
-      </div>
+      </button>
 
-      <div onclick="selectDiagnostic('tire')" class="diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1.5 shadow-xl">
+      <button type="button" onclick="selectDiagnostic('tire')" class="text-left diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1 shadow-xl">
         <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-compact-disc"></i></div>
-        <h4 class="font-bold text-white text-lg mb-2">Lastik Patladı / İndi</h4>
+        <h3 class="font-bold text-white text-lg mb-2 font-heading">Lastik Patladı / İndi</h3>
         <p class="text-slate-400 text-xs leading-relaxed">Direksiyonda çekme veya sarsıntı hissediyorsunuz.</p>
-      </div>
+      </button>
 
-      <div onclick="selectDiagnostic('engine')" class="diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1.5 shadow-xl">
+      <button type="button" onclick="selectDiagnostic('engine')" class="text-left diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1 shadow-xl">
         <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-triangle-exclamation"></i></div>
-        <h4 class="font-bold text-white text-lg mb-2">Motor Isındı / Duman</h4>
+        <h3 class="font-bold text-white text-lg mb-2 font-heading">Motor Isındı / Buhar</h3>
         <p class="text-slate-400 text-xs leading-relaxed">Hararet göstergesi yükseldi, kapottan buhar geliyor.</p>
-      </div>
+      </button>
 
-      <div onclick="selectDiagnostic('towing')" class="diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1.5 shadow-xl">
+      <button type="button" onclick="selectDiagnostic('towing')" class="text-left diag-card bg-brand-card border border-brand-border hover:border-amber-500/50 p-6 rounded-3xl cursor-pointer transition transform hover:-translate-y-1 shadow-xl">
         <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl mb-5"><i class="fa-solid fa-truck-pickup"></i></div>
-        <h4 class="font-bold text-white text-lg mb-2">Araç Yürümüyor</h4>
-        <p class="text-slate-400 text-xs leading-relaxed">Şanzıman veya yürüyen aksam arızası kilitlendi.</p>
-      </div>
+        <h3 class="font-bold text-white text-lg mb-2 font-heading">Araç Yürümüyor</h3>
+        <p class="text-slate-400 text-xs leading-relaxed">Şanzıman veya yürüyen aksam nedeniyle hareket edemiyor.</p>
+      </button>
     </div>
 
-    <!-- Teşhis Sonuç Paneli -->
-    <div id="diagnostic-result" class="hidden mt-10 bg-slate-900/90 border border-brand-border p-8 rounded-3xl shadow-2xl backdrop-blur-md">
+    <div id="diagnostic-result" class="hidden mt-10 bg-slate-900/90 border border-brand-border p-8 rounded-3xl shadow-2xl">
       <div class="flex items-start gap-6">
         <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl shrink-0"><i class="fa-solid fa-user-gear"></i></div>
         <div class="flex-1">
-          <h4 class="text-white font-bold text-xl mb-2" id="diag-title">Teşhis Başlığı</h4>
+          <h4 class="text-white font-bold text-xl mb-2 font-heading" id="diag-title">Teşhis Başlığı</h4>
           <p class="text-slate-300 text-sm leading-relaxed mb-6" id="diag-desc">Açıklama</p>
           <div class="flex flex-wrap items-center justify-between gap-4 border-t border-brand-border/60 pt-4">
-            <div class="text-xs text-slate-400">Tahmini Müdahale Süresi: <strong class="text-emerald-400" id="diag-time">15 Dk</strong></div>
+            <div class="text-xs text-slate-400">Hedef İletişim Hızı: <strong class="text-emerald-400" id="diag-time">Hızlı Dönüş</strong></div>
             <a id="diag-action-btn" href="tel:05325097158" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold px-6 py-3 rounded-xl text-xs flex items-center gap-2 transition">
               <i class="fa-solid fa-phone"></i> Önerilen Servisi Çağır
             </a>
@@ -420,135 +408,129 @@
   </section>
 
   <!-- HİZMETLERİMİZ -->
-  <section id="hizmetlerimiz" class="max-w-[1500px] mx-auto px-6 py-24 border-b border-brand-border">
+  <section id="hizmetlerimiz" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-16">
       <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">HİZMETLERİMİZ</span>
       <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Profesyonel Yol Yardım Çözümleri</h2>
-      <p class="text-slate-400 text-sm max-w-xl mx-auto">Yolda veya kapınızda ihtiyaç duyduğunuz tüm acil otomotiv müdahaleleri.</p>
+      <p class="text-slate-400 text-sm max-w-xl mx-auto">Yolda veya adresinizde ihtiyaç duyduğunuz acil lastik ve akü çözümleri.</p>
     </div>
-    
+
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-      
-      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl">
+      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80&w=600" alt="Lastik Tamiri" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+          <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&q=80&w=600" alt="Lastik Tamiri" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-4 mb-4">
               <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-wrench"></i></div>
-              <h3 class="text-xl font-bold text-white font-heading">Lastik Tamiri & Stepne</h3>
+              <h3 class="text-xl font-bold text-white font-heading">Lastik Tamiri &amp; Stepne</h3>
             </div>
-            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Çivi batması, patlama veya hava inmesi durumunda fitil/yama tamiri veya yedek stepne montajı.</p>
+            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Çivi batması veya hava kaybında fitil/yama uygulaması ya da yedek stepne montajı.</p>
           </div>
-          <a href="https://wa.me/905325097158?text=Merhaba,%20Lastik%20Tamiri%20ve%20Stepne%20Takma%20hizmeti%20istiyorum." target="_blank" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
+          <a href="https://wa.me/905325097158?text=Merhaba%2C%20Lastik%20Tamiri%20ve%20Stepne%20hizmeti%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
             Servis Çağır <i class="fa-solid fa-chevron-right text-[10px]"></i>
           </a>
         </div>
       </div>
 
-      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl">
+      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=600" alt="Sıfır Lastik Değişimi" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&q=80&w=600" alt="Yerinde Sıfır Lastik Montajı" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-4 mb-4">
               <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-compact-disc"></i></div>
-              <h3 class="text-xl font-bold text-white font-heading">Yerinde Sıfır Lastik Montajı</h3>
+              <h3 class="text-xl font-bold text-white font-heading">Yerinde Lastik Değişimi</h3>
             </div>
-            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Aracınızın ebadına uygun seçkin markalardaki sıfır lastikleri adresinize getirip montajını yapıyoruz.</p>
+            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Araç ebadınıza uygun lastik temini ve bulunduğunuz noktada güvenli montaj işlemi.</p>
           </div>
-          <a href="https://wa.me/905325097158?text=Merhaba,%20Yerinde%20Yeni%20Lastik%20Değişimi%20için%20fiyat%20almak%20istiyorum." target="_blank" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
+          <a href="https://wa.me/905325097158?text=Merhaba%2C%20Yerinde%20Lastik%20Degisimi%20icin%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
             Servis Çağır <i class="fa-solid fa-chevron-right text-[10px]"></i>
           </a>
         </div>
       </div>
 
-      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition-all duration-300 flex flex-col justify-between group shadow-xl">
+      <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden hover:border-amber-500/50 transition flex flex-col justify-between group shadow-xl">
         <div class="overflow-hidden h-56 relative">
-          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=600" alt="Akü Takviye" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+          <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&q=80&w=600" alt="Akü Takviye" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         </div>
         <div class="p-8 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-4 mb-4">
               <div class="w-12 h-12 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center text-xl"><i class="fa-solid fa-car-battery"></i></div>
-              <h3 class="text-xl font-bold text-white font-heading">Akü Takviye & Sıfır Akü</h3>
+              <h3 class="text-xl font-bold text-white font-heading">Akü Takviye &amp; Değişim</h3>
             </div>
-            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Bitmiş aküler için profesyonel takviye cihazı ile takviye veya yerinde yeni garantili akü değişimi.</p>
+            <p class="text-slate-400 text-xs mb-6 leading-relaxed">Deşarj olan aküler için takviye desteği ve aracınıza uygun yeni akü değişim hizmeti.</p>
           </div>
-          <a href="https://wa.me/905325097158?text=Merhaba,%20Akü%20takviye%20veya%20yeni%20akü%20değişimi%20için%20destek%20istiyorum." target="_blank" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
+          <a href="https://wa.me/905325097158?text=Merhaba%2C%20Aku%20takviye%20veya%20degisimi%20icin%20destek%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold py-3 rounded-xl transition text-xs text-center flex items-center justify-center gap-2 border border-amber-500/30">
             Servis Çağır <i class="fa-solid fa-chevron-right text-[10px]"></i>
           </a>
         </div>
       </div>
-
     </div>
   </section>
 
-  <!-- İNTERAKTİF FİYAT HESAPLAMA SİMÜLATÖRÜ -->
-  <section id="fiyat-hesapla" class="max-w-5xl mx-auto px-6 py-24 border-b border-brand-border">
+  <!-- FİYAT HESAPLAMA -->
+  <section id="fiyat-hesapla" class="max-w-5xl mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">ŞEFFAF FİYAT KONTROLÜ</span>
-      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Tahmini Fiyat & Süre Hesapla</h2>
-      <p class="text-slate-400 text-sm">Konumunuzu, araç tipini ve hizmet türünü seçerek tahmini fiyatı görün.</p>
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">ŞEFFAF ÖN BİLGİLENDİRME</span>
+      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Tahmini Fiyat &amp; Süre Hesapla</h2>
+      <p class="text-slate-400 text-sm">Bölge, araç tipi ve hizmet türüne göre tahmini başlangıç aralığını görüntüleyin.</p>
     </div>
 
     <div class="bg-brand-card border border-brand-border p-8 md:p-10 rounded-3xl shadow-2xl">
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2.5">Bulunduğunuz Bölge</label>
-          <select id="calcRegion" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
-            <option value="umraniye">Ümraniye & Çevresi (Yakın)</option>
+          <label for="calcRegion" class="block text-xs font-bold text-slate-400 mb-2.5">Bulunduğunuz Bölge</label>
+          <select id="calcRegion" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="umraniye">Ümraniye &amp; Yakın Çevre</option>
             <option value="anadolu">Anadolu Yakası (Genel)</option>
             <option value="avrupa">Avrupa Yakası (Merkez)</option>
             <option value="otoyol">Otoyol / TEM Bağlantısı</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2.5">Araç Tipi</label>
-          <select id="calcVehicleType" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
+          <label for="calcVehicleType" class="block text-xs font-bold text-slate-400 mb-2.5">Araç Tipi</label>
+          <select id="calcVehicleType" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
             <option value="binek">Binek Otomobil</option>
             <option value="suv">SUV / 4x4 Araç</option>
             <option value="ticari">Hafif Ticari / Minibüs</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2.5">Hizmet Türü</label>
-          <select id="calcService" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
+          <label for="calcService" class="block text-xs font-bold text-slate-400 mb-2.5">Hizmet Türü</label>
+          <select id="calcService" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
             <option value="tamir">Yerinde Lastik Tamiri / Stepne</option>
             <option value="aku">Akü Takviye Hizmeti</option>
             <option value="balans">Yerinde Balans Ayarı</option>
-            <option value="cekici">Oto Çekici & Kurtarıcı</option>
+            <option value="cekici">Oto Çekici &amp; Kurtarıcı</option>
           </select>
         </div>
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2.5">Zaman Dilimi</label>
-          <select id="calcTime" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
+          <label for="calcTime" class="block text-xs font-bold text-slate-400 mb-2.5">Zaman Dilimi</label>
+          <select id="calcTime" onchange="calculateEstimate()" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
             <option value="gunduz">Gündüz Mesaisi (08:00 - 22:00)</option>
             <option value="gece">Gece Nöbetçi (22:00 - 08:00)</option>
           </select>
         </div>
       </div>
 
-      <!-- Sonuç Kutusu -->
       <div class="bg-slate-900/90 border border-brand-border p-6 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="space-y-1 text-center md:text-left">
-          <div class="text-slate-400 text-xs">Tahmini Başlangıç Fiyatı</div>
+          <div class="text-slate-400 text-xs">Tahmini Başlangıç Aralığı</div>
           <div class="text-3xl font-black text-amber-400 font-heading" id="calcPriceDisplay">800 TL - 1.150 TL</div>
-          <div class="text-[11px] text-slate-500">*Kesin fiyat araç modeli ve parça ihtiyacına göre telefonda teyit edilir.</div>
+          <div class="text-[11px] text-slate-500">*Net tutar araç modeli, parça durumu ve kesin konuma göre telefonda teyit edilir.</div>
         </div>
 
         <div class="flex items-center gap-6">
           <div class="text-center border-r border-brand-border pr-6">
-            <div class="text-slate-400 text-[10px] uppercase font-bold">Varış Süresi</div>
+            <div class="text-slate-400 text-[10px] uppercase font-bold">Tahmini Süre</div>
             <div class="text-xl font-bold text-emerald-400" id="calcTimeDisplay">15 - 25 Dk</div>
           </div>
-          <a id="calcWhatsappBtn" href="https://wa.me/905325097158" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-6 py-3.5 rounded-xl transition flex items-center gap-2 shadow-lg shadow-emerald-600/20">
-            <i class="fa-brands fa-whatsapp text-xl"></i> Bu Fiyatla Ekip Çağır
+          <a id="calcWhatsappBtn" href="https://wa.me/905325097158" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-6 py-3.5 rounded-xl transition flex items-center gap-2 shadow-lg">
+            <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp ile Teyit Al
           </a>
         </div>
       </div>
@@ -556,16 +538,16 @@
   </section>
 
   <!-- GARANTİ SORGULAMA -->
-  <section id="garanti-sorgula" class="max-w-4xl mx-auto px-6 py-24 border-b border-brand-border">
+  <section id="garanti-sorgula" class="max-w-4xl mx-auto px-6 py-20 border-b border-brand-border">
     <div class="text-center mb-12">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">ŞEFFAFLIK & GÜVEN</span>
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">ŞEFFAFLIK &amp; GÜVEN</span>
       <h2 class="text-3xl md:text-4xl font-black mb-3 gold-gradient-text font-heading">Servis Garanti Sorgulama</h2>
-      <p class="text-slate-400 text-sm">Hizmet aldığınız plakayı girerek 1 yıllık işçilik ve yedek parça garantinizi teyit edin.</p>
+      <p class="text-slate-400 text-sm">Plaka bilginizle kayıtlı garanti durumunu sorgulayın.</p>
     </div>
 
     <div class="bg-brand-card border border-brand-border p-8 rounded-3xl shadow-2xl">
       <form onsubmit="handleWarrantySearch(event)" class="flex flex-col md:flex-row gap-4">
-        <input type="text" id="warrantyPlate" required placeholder="Plaka Girin (Örn: 34 ABC 123)" class="flex-1 bg-slate-900 border border-brand-border rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-400 uppercase font-bold tracking-wider transition">
+        <input type="text" id="warrantyPlate" required placeholder="Plaka Girin (Örn: 34 ABC 123)" class="flex-1 bg-slate-900 border border-brand-border rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-400 uppercase font-bold tracking-wider">
         <button type="submit" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-8 py-4 rounded-xl text-xs transition flex items-center justify-center gap-2">
           <i class="fa-solid fa-magnifying-glass"></i> Garantiyi Sorgula
         </button>
@@ -573,107 +555,101 @@
 
       <div id="warrantyResult" class="hidden mt-6 p-6 bg-slate-900 border border-emerald-500/30 rounded-2xl">
         <div class="flex items-center gap-3 text-emerald-400 font-bold text-sm mb-2">
-          <i class="fa-solid fa-shield-check text-xl"></i> 1 Yıl Aktif Garanti Doğrulandı
+          <i class="fa-solid fa-shield-check text-xl"></i> Garanti Kaydı Bilgisi
         </div>
-        <p class="text-slate-300 text-xs leading-relaxed" id="warrantyText">Plakanıza ait son yapılan işlem garantimiz altındadır.</p>
+        <p class="text-slate-300 text-xs leading-relaxed" id="warrantyText"></p>
       </div>
     </div>
   </section>
 
   <!-- S.S.S. -->
-  <section id="sss" class="max-w-4xl mx-auto px-6 py-24 border-b border-brand-border">
-    <div class="text-center mb-16">
+  <section id="sss" class="max-w-4xl mx-auto px-6 py-20 border-b border-brand-border">
+    <div class="text-center mb-14">
       <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">AKLINIZA TAKILANLAR</span>
       <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Sıkça Sorulan Sorular</h2>
-      <p class="text-slate-400 text-sm">Yol yardım ve mobil servis süreçlerimiz hakkında merak edilenler.</p>
     </div>
 
     <div class="space-y-4">
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition duration-300">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
           <span class="font-bold text-white text-base flex items-center gap-3">
             <i class="fa-solid fa-circle-question text-amber-400"></i> Gece saatlerinde mobil lastik hizmetiniz var mı?
           </span>
           <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
         </button>
         <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Evet, 7 gün 24 saat kesintisiz nöbetçi gezici mobil araçlarımızla hizmet vermekteyiz. Gece veya gündüz saat fark etmeksizin acil hattımızdan bize ulaşabilirsiniz.
+          Evet, nöbetçi mobil ekiplerimizle 7/24 çağrı ve destek hattımız açıktır.
         </div>
       </div>
 
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition duration-300">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
           <span class="font-bold text-white text-base flex items-center gap-3">
             <i class="fa-solid fa-circle-question text-amber-400"></i> Bulunduğum konuma ne kadar sürede ulaşıyorsunuz?
           </span>
           <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
         </button>
         <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Ümraniye merkezli mobil araçlarımız trafik durumuna bağlı olarak Anadolu Yakası'nda ortalama 15-25 dakika, Avrupa Yakası'nda ise 30-40 dakika içerisinde konumunuza ulaşır.
+          Varış süresi ekibin o anki konumuna, bulunduğunuz ilçeye ve İstanbul trafik yoğunluğuna göre değişir; çağrı sırasında en yakın ekip yönlendirilir.
         </div>
       </div>
 
-      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden transition duration-300">
-        <button onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
+      <div class="faq-item bg-brand-card border border-brand-border rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleFaq(this)" class="w-full p-6 text-left flex justify-between items-center focus:outline-none">
           <span class="font-bold text-white text-base flex items-center gap-3">
-            <i class="fa-solid fa-circle-question text-amber-400"></i> Kredi Kartı (POS cihazı) ile ödeme yapabilir miyim?
+            <i class="fa-solid fa-circle-question text-amber-400"></i> Kredi kartı ile ödeme yapabilir miyim?
           </span>
           <i class="fa-solid fa-chevron-down text-slate-500 faq-icon transition-transform duration-300"></i>
         </button>
         <div class="faq-answer px-6 text-slate-400 text-sm leading-relaxed border-t border-brand-border/40">
-          Evet, tüm mobil ekiplerimizin araçlarında seyyar POS cihazı mevcuttur. Nakit, Temassız Kredi Kartı veya Havale/EFT ile kapıda güvenle ödeme yapabilirsiniz.
+          Evet, nakit ve havale/EFT seçeneklerinin yanı sıra seyyar POS ile temassız kart ödemesi de alıyoruz.
         </div>
       </div>
     </div>
   </section>
 
   <!-- YORUMLAR -->
-  <section id="yorumlar" class="max-w-[1500px] mx-auto px-6 py-24 border-b border-brand-border">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Müşteri Yorumları & Değerlendirmeler</h2>
-      <p class="text-slate-400 text-sm">Gerçek müşterilerimizin deneyimleri ve doğrulanan hizmet puanları.</p>
+  <section id="yorumlar" class="max-w-[1500px] mx-auto px-6 py-20 border-b border-brand-border">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Müşteri Yorumları &amp; Değerlendirmeler</h2>
+      <p class="text-slate-400 text-sm">Yönetici onaylı değerlendirmeler burada listelenir.</p>
     </div>
 
-    <!-- Puan Özet Kartı -->
     <div class="bg-brand-card border border-brand-border p-8 rounded-3xl mb-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
       <div class="flex items-center gap-6">
         <div class="text-6xl font-black text-amber-400 font-heading"><span id="avgScoreDisplay">5.0</span><span class="text-xl text-slate-500">/5</span></div>
         <div>
-          <div class="flex text-amber-400 text-lg mb-1" id="avgStarsContainer">
+          <div class="flex text-amber-400 text-lg mb-1">
             <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
           </div>
           <div class="text-slate-200 text-base font-semibold">Toplam <span id="totalReviewCount">3</span> Onaylı Hizmet Değerlendirmesi</div>
-          <div class="text-slate-500 text-xs mt-1">Yalnızca yönetici tarafından onaylanmış değerlendirmeler ortalamayı etkiler.</div>
+          <div class="text-slate-500 text-xs mt-1">Yalnızca onaylanan yorumlar puan ortalamasına dahil edilir.</div>
         </div>
       </div>
       <a href="#degerlendirme-formu" class="bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-amber-400 font-bold px-8 py-4 rounded-2xl border border-amber-500/30 transition text-xs shadow-lg">
-        <i class="fa-solid fa-pen mr-2"></i> Yorum Yaz & Değerlendir
+        <i class="fa-solid fa-pen mr-2"></i> Yorum Yaz &amp; Değerlendir
       </a>
     </div>
 
-    <!-- Yorumlar Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16" id="yorumlar-listesi">
-      <!-- JS Dinamik Besler -->
-    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16" id="yorumlar-listesi"></div>
 
-    <!-- Yorum Formu -->
     <div id="degerlendirme-formu" class="bg-brand-card border border-brand-border p-8 md:p-12 rounded-3xl max-w-2xl mx-auto shadow-2xl">
       <h3 class="text-2xl font-bold text-white mb-2 text-center font-heading">Deneyiminizi Paylaşın</h3>
-      <p class="text-slate-400 text-xs text-center mb-8">Görüşleriniz admin onayından geçtikten sonra yayınlanacaktır.</p>
-      
+      <p class="text-slate-400 text-xs text-center mb-8">Görüşleriniz yönetici onayından sonra yayına alınır.</p>
+
       <form id="commentForm" onsubmit="handleCommentSubmit(event)" class="space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-2">Adınız Soyadınız</label>
-            <input type="text" id="authorName" required placeholder="Örn: Ahmet Y." class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
+            <label for="authorName" class="block text-xs font-bold text-slate-400 mb-2">Adınız Soyadınız</label>
+            <input type="text" id="authorName" required placeholder="Örn: Ahmet Y." class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
           </div>
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-2">Aldığınız Hizmet</label>
-            <select id="serviceType" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400 transition">
+            <label for="serviceType" class="block text-xs font-bold text-slate-400 mb-2">Aldığınız Hizmet</label>
+            <select id="serviceType" class="w-full bg-slate-900 border border-brand-border rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-amber-400">
               <option>Yerinde Lastik Tamiri</option>
-              <option>Yerinde Sıfır Lastik Değişimi</option>
-              <option>Akü Takviyesi & Değişimi</option>
-              <option>Oto Çekici & Kurtarıcı</option>
+              <option>Yerinde Lastik Değişimi</option>
+              <option>Akü Takviyesi &amp; Değişimi</option>
+              <option>Oto Çekici &amp; Kurtarıcı</option>
             </select>
           </div>
         </div>
@@ -687,45 +663,42 @@
             <i class="fa-solid fa-star" data-value="4" onmouseover="highlightStars(4)" onmouseleave="resetStars()" onclick="selectRating(4)"></i>
             <i class="fa-solid fa-star" data-value="5" onmouseover="highlightStars(5)" onmouseleave="resetStars()" onclick="selectRating(5)"></i>
           </div>
-          <span id="ratingText" class="text-xs text-amber-400 font-bold mt-3 block">Puan Seçin (5 Üzerinden)</span>
+          <span id="ratingText" class="text-xs text-amber-400 font-bold mt-3 block">Seçilen Puan: 5 / 5 Yıldız</span>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-400 mb-2">Yorumunuz</label>
-          <textarea id="commentText" required rows="4" placeholder="Ustanın hızı, işçilik kalitesi ve memnuniyetiniz..." class="w-full bg-slate-900 border border-brand-border rounded-xl p-4 text-xs text-white focus:outline-none focus:border-amber-400 transition"></textarea>
+          <label for="commentText" class="block text-xs font-bold text-slate-400 mb-2">Yorumunuz</label>
+          <textarea id="commentText" required rows="4" placeholder="Hizmet süreci ve memnuniyetiniz hakkında bilgi yazın..." class="w-full bg-slate-900 border border-brand-border rounded-xl p-4 text-xs text-white focus:outline-none focus:border-amber-400"></textarea>
         </div>
 
-        <button type="submit" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black py-4 rounded-xl transition shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2 text-xs">
+        <button type="submit" class="w-full bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-black py-4 rounded-xl transition shadow-lg flex items-center justify-center gap-2 text-xs">
           <i class="fa-solid fa-paper-plane"></i> Değerlendirmeyi Gönder
         </button>
       </form>
 
       <div id="successMsg" class="hidden text-amber-400 text-xs text-center mt-4 font-semibold p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl">
-        <i class="fa-solid fa-clock mr-1"></i> Yorumunuz gönderildi! Admin onayladıktan sonra yayınlanacaktır.
+        <i class="fa-solid fa-clock mr-1"></i> Yorumunuz alındı; yönetici onayından sonra yayınlanacaktır.
       </div>
     </div>
   </section>
 
   <!-- İLETİŞİM & KONUM -->
-  <section id="iletisim-konum" class="max-w-[1500px] mx-auto px-6 py-24">
-    <div class="text-center mb-16">
-      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">İLETİŞİM & KONUM</span>
+  <section id="iletisim-konum" class="max-w-[1500px] mx-auto px-6 py-20">
+    <div class="text-center mb-14">
+      <span class="text-amber-400 text-xs font-bold tracking-widest uppercase mb-2 block">İLETİŞİM &amp; KONUM</span>
       <h2 class="text-3xl md:text-5xl font-black mb-4 gold-gradient-text font-heading">Bize Ulaşın</h2>
-      <p class="text-slate-400 text-sm">Ümraniye Merkezli Mobil Filomuz ile Tüm İstanbul'da 7/24 Yanınızdayız.</p>
     </div>
-    
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
       <div class="bg-brand-card border border-brand-border p-10 rounded-3xl space-y-8 shadow-2xl">
         <div class="flex items-start gap-5">
           <div class="w-14 h-14 bg-amber-500/10 text-amber-400 rounded-2xl flex items-center justify-center text-2xl shrink-0 border border-amber-500/20">
             <i class="fa-solid fa-map-pin"></i>
           </div>
           <div>
-            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">Merkez Adresimiz</div>
-            <div class="text-slate-100 text-lg font-semibold leading-relaxed">
-              Ümraniye / İstanbul
-            </div>
-            <p class="text-slate-400 text-xs mt-1">Anadolu ve Avrupa yakasındaki tüm ilçelere gezici nöbetçi ekiplerimiz mevcuttur.</p>
+            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">Merkez Bölge</div>
+            <div class="text-slate-100 text-lg font-semibold">Ümraniye / İstanbul</div>
+            <p class="text-slate-400 text-xs mt-1">Anadolu ve Avrupa yakasındaki birçok noktaya destek sağlamaktayız.</p>
           </div>
         </div>
 
@@ -734,7 +707,7 @@
             <i class="fa-solid fa-phone"></i>
           </div>
           <div>
-            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">7/24 Acil Çağrı Merkezi</div>
+            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">7/24 Acil Çağrı Hattı</div>
             <a href="tel:05325097158" class="text-2xl font-black text-white hover:text-amber-400 transition font-heading">0532 509 71 58</a>
           </div>
         </div>
@@ -744,40 +717,40 @@
             <i class="fa-brands fa-whatsapp"></i>
           </div>
           <div>
-            <div class="text-emerald-400 font-bold text-xs uppercase tracking-wider mb-1">WhatsApp Canlı Konum Hattı</div>
-            <a href="https://wa.me/905325097158?text=Merhaba,%20konumuma%20acil%20ekip%20istiyorum." target="_blank" class="text-2xl font-black text-white hover:text-emerald-400 transition font-heading">+90 532 509 71 58</a>
+            <div class="text-emerald-400 font-bold text-xs uppercase tracking-wider mb-1">WhatsApp Destek Hattı</div>
+            <a href="https://wa.me/905325097158?text=Merhaba%2C%20konumuma%20acil%20ekip%20istiyorum." target="_blank" rel="noopener noreferrer" class="text-2xl font-black text-white hover:text-emerald-400 transition font-heading">+90 532 509 71 58</a>
           </div>
         </div>
       </div>
 
       <div class="bg-brand-card border border-brand-border rounded-3xl overflow-hidden min-h-[380px] shadow-2xl">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48182.20315758079!2d29.0833299!3d41.0255977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac8d1a1b15c77%3A0x8bbd3ed65c71a396!2zw5JtcmFuaXllL8Swc3RhbmJ1bA!5e0!3m2!1str!2str!4v1710000000000!5m2!1str!2str" class="w-full h-full border-0 min-h-[380px]" allowfullscreen="" loading="lazy"></iframe>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d48182.20315758079!2d29.0833299!3d41.0255977!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac8d1a1b15c77%3A0x8bbd3ed65c71a396!2zw5JtcmFuaXllL8Swc3RhbmJ1bA!5e0!3m2!1str!2str!4v1710000000000!5m2!1str!2str" title="Ümraniye İstanbul Harita" class="w-full h-full border-0 min-h-[380px]" allowfullscreen="" loading="lazy"></iframe>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-[#000102] text-slate-500 text-xs py-16 border-t border-brand-border">
-    <div class="max-w-[1500px] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+  <footer class="bg-[#000102] text-slate-500 text-xs py-14 border-t border-brand-border">
+    <div class="max-w-[1500px] mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-8">
       <div>
         <div class="text-base font-bold text-white mb-4 font-heading">İstanbul Auto Yol Yardım</div>
-        <p class="leading-relaxed text-slate-400">Ümraniye merkezli 7/24 mobil lastik, çekici, akü takviye ve yerinde oto servis hizmetleri.</p>
+        <p class="leading-relaxed text-slate-400">Ümraniye merkezli mobil lastik, akü takviye ve yol yardım destek hizmeti.</p>
       </div>
       <div>
         <div class="text-base font-bold text-white mb-4 font-heading">Hızlı Bağlantılar</div>
         <ul class="space-y-2.5">
           <li><a href="#top" class="hover:text-amber-400 transition">Ana Sayfa</a></li>
-          <li><a href="#servis-takibi" class="hover:text-amber-400 transition">Servis Takibi</a></li>
-          <li><a href="#fiyat-hesapla" class="hover:text-amber-400 transition">Fiyat Simülatörü</a></li>
+          <li><a href="#servis-takibi" class="hover:text-amber-400 transition">Filo Takip</a></li>
+          <li><a href="#fiyat-hesapla" class="hover:text-amber-400 transition">Fiyat Hesaplama</a></li>
           <li><a href="#sss" class="hover:text-amber-400 transition">S.S.S.</a></li>
         </ul>
       </div>
       <div>
         <div class="text-base font-bold text-white mb-4 font-heading">Hizmet Bölgeleri</div>
-        <p class="leading-relaxed text-slate-400">Ümraniye, Kadıköy, Ataşehir, Üsküdar, Pendik, Maltepe, Şişli, Beşiktaş ve tüm İstanbul hatları.</p>
+        <p class="leading-relaxed text-slate-400">Ümraniye, Kadıköy, Ataşehir, Üsküdar, Şişli, Beşiktaş ve çevre hatlar.</p>
       </div>
       <div>
-        <div class="text-base font-bold text-white mb-4 font-heading">7/24 İletişim</div>
+        <div class="text-base font-bold text-white mb-4 font-heading">İletişim</div>
         <p class="mb-3 text-slate-300 font-bold"><i class="fa-solid fa-phone text-amber-400 mr-2"></i> 0532 509 71 58</p>
         <p class="text-slate-300 font-bold"><i class="fa-brands fa-whatsapp text-emerald-500 mr-2"></i> 0532 509 71 58</p>
       </div>
@@ -789,63 +762,56 @@
 
   <!-- MOBİL FLOATING BAR -->
   <div class="fixed bottom-0 left-0 right-0 bg-[#010204]/95 backdrop-blur-md border-t border-brand-border p-3 xl:hidden z-50 flex gap-3">
-    <a href="tel:05325097158" class="flex-1 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black py-3.5 rounded-xl text-center flex items-center justify-center gap-2 text-sm shadow-md">
+    <a href="tel:05325097158" class="flex-1 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black py-3.5 rounded-xl text-center flex items-center justify-center gap-2 text-sm">
       <i class="fa-solid fa-phone"></i> ARA (7/24)
     </a>
-    <a href="https://wa.me/905325097158?text=Merhaba,%20acil%20mobil%20ekip%20istiyorum." target="_blank" class="flex-1 bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-center flex items-center justify-center gap-2 text-sm shadow-md">
+    <a href="https://wa.me/905325097158?text=Merhaba%2C%20acil%20mobil%20ekip%20istiyorum." target="_blank" rel="noopener noreferrer" class="flex-1 bg-emerald-600 text-white font-bold py-3.5 rounded-xl text-center flex items-center justify-center gap-2 text-sm">
       <i class="fa-brands fa-whatsapp text-xl"></i> WHATSAPP
     </a>
   </div>
 
-  <!-- TOAST BİLDİRİM KAPSAYICISI -->
-  <div id="toastContainer" class="fixed bottom-20 left-6 z-50 hidden md:block max-w-sm"></div>
-
-  <!-- ADMIN GİRİŞ & YÖNETİM MODALI (ŞİFRE: selman123) -->
+  <!-- ADMIN MODAL -->
   <div id="adminModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xl z-50 hidden flex items-center justify-center p-4">
     <div class="bg-brand-card border border-brand-border w-full max-w-xl rounded-3xl p-8 relative shadow-2xl">
-      <button onclick="closeAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-2xl">
+      <button type="button" onclick="closeAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-white text-2xl" aria-label="Kapat">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <!-- ŞİFRE GİRİŞİ -->
       <div id="adminLoginStep">
         <div class="text-center mb-8">
           <div class="w-14 h-14 bg-amber-500/20 text-amber-400 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
             <i class="fa-solid fa-lock"></i>
           </div>
           <h3 class="text-2xl font-bold text-white font-heading">Yönetici Paneli Girişi</h3>
-          <p class="text-slate-400 text-xs mt-1">Yorumları onaylamak veya yönetmek için şifrenizi girin.</p>
+          <p class="text-slate-400 text-xs mt-1">Yorumları onaylamak veya silmek için yönetici şifresini girin.</p>
         </div>
 
         <form onsubmit="handleAdminLogin(event)" class="space-y-5">
           <div>
-            <label class="block text-xs font-bold text-slate-400 mb-2">Admin Şifresi</label>
-            <input type="password" id="adminPassword" required placeholder="Şifrenizi girin..." class="w-full bg-slate-900 border border-brand-border rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-400 transition">
+            <label for="adminPassword" class="block text-xs font-bold text-slate-400 mb-2">Yönetici Şifresi</label>
+            <input type="password" id="adminPassword" required placeholder="Şifrenizi girin..." class="w-full bg-slate-900 border border-brand-border rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-400">
           </div>
-          <div id="loginError" class="hidden text-rose-500 text-xs font-bold text-center">Hatalı şifre! (Varsayılan şifre: selman123)</div>
+          <div id="loginError" class="hidden text-rose-400 text-xs font-bold text-center">Şifre doğrulanamadı. Tekrar deneyin.</div>
           <button type="submit" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-4 rounded-xl transition text-xs">
             Giriş Yap
           </button>
         </form>
       </div>
 
-      <!-- YÖNETİM PANELİ -->
       <div id="adminPanelStep" class="hidden">
         <div class="flex justify-between items-center mb-6 border-b border-brand-border pb-4">
           <div>
             <h3 class="text-xl font-bold text-white font-heading flex items-center gap-2">
               <i class="fa-solid fa-user-shield text-amber-400"></i> Yönetim Paneli
             </h3>
-            <span class="text-xs text-slate-400">Yorum Onay ve İçerik Yönetimi</span>
+            <span class="text-xs text-slate-400">Yorum Onay Yönetimi</span>
           </div>
-          <button onclick="adminLogout()" class="text-xs bg-rose-500/20 text-rose-400 border border-rose-500/30 px-3.5 py-2 rounded-xl hover:bg-rose-600 hover:text-white transition font-bold">
+          <button type="button" onclick="adminLogout()" class="text-xs bg-rose-500/20 text-rose-300 border border-rose-500/30 px-3.5 py-2 rounded-xl hover:bg-rose-600 hover:text-white transition font-bold">
             Çıkış Yap
           </button>
         </div>
 
-        <div class="space-y-4 max-h-96 overflow-y-auto pr-2" id="adminPendingComments">
-          <!-- JS doldurur -->
-        </div>
+        <div class="space-y-4 max-h-96 overflow-y-auto pr-2" id="adminPendingComments"></div>
       </div>
     </div>
   </div>
@@ -854,11 +820,22 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
-    // LOCALSTORAGE DESTEKLİ YORUM VERİLERİ
+    // SHA-256 hash of "selman123" (canlı yayında backend/env ile değiştirilmesi önerilir)
+    const ADMIN_PASSWORD_HASH = "3b63a351c5395354318864160582728557557a83c336f9768d4a02145b8f74d8";
+
+    async function sha256Hex(text) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    }
+
     const initialComments = [
-      { id: 'comment-1', name: 'Murat K.', service: 'Yerinde Lastik Tamiri', rating: 5, date: '2 gün önce', text: 'Gece 03:00\'te Ümraniye tarafında lastiğim patladı. WhatsApp\'tan konum attım, usta 20 dakikada geldi.', approved: true },
-      { id: 'comment-2', name: 'Selin Y.', service: 'Akü Takviyesi & Değişimi', rating: 5, date: '1 hafta önce', text: 'Otoyolda aküm bitti. Mobil araçlarında seyyar POS cihazı olması harika bir olay, hemen hallettik.', approved: true },
-      { id: 'comment-3', name: 'Ahmet T.', service: 'Yerinde Lastik Tamiri', rating: 5, date: '2 hafta önce', text: 'Stepne değişimi için aradım. Çok dürüst esnaflar. Fiyat baştan ne konuşulduysa o alındı.', approved: true }
+      { id: 'comment-1', name: 'Murat K.', service: 'Yerinde Lastik Tamiri', rating: 5, date: '2 gün önce', text: 'Ümraniye civarında yaşadığım lastik sorununda hızlı iletişim ve düzenli işçilik aldım.', approved: true },
+      { id: 'comment-2', name: 'Selin Y.', service: 'Akü Takviyesi & Değişimi', rating: 5, date: '1 hafta önce', text: 'Akü desteği sırasında seyyar POS kolaylığı ve şeffaf bilgilendirme memnun ediciydi.', approved: true },
+      { id: 'comment-3', name: 'Ahmet T.', service: 'Yerinde Lastik Tamiri', rating: 5, date: '2 hafta önce', text: 'Baştan konuşulan şartlara uygun şekilde sorunum çözüldü.', approved: true }
     ];
 
     let comments = JSON.parse(localStorage.getItem('istanbul_auto_comments')) || initialComments;
@@ -870,7 +847,6 @@
       updateAverageRating();
     }
 
-    // 1. MOBİL MENÜ TOGGLE
     function toggleMobileMenu() {
       const menu = document.getElementById('mobileMenu');
       const icon = document.getElementById('menuIcon');
@@ -878,81 +854,92 @@
       icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars' : 'fa-solid fa-xmark';
     }
 
-    // 2. İSTANBUL ACİL YOL DURUMU DİNAMİK RENDER
     const trafficData = [
-      { name: "15 Temmuz Şehitler K.", status: "Akıcı", speed: "65 km/s", delay: "Gecikme Yok", color: "emerald" },
-      { name: "FSM Köprüsü", status: "Yoğun", speed: "25 km/s", delay: "+10 Dk Varış", color: "amber" },
-      { name: "Ümraniye / TEM Katılımı", status: "Akıcı", speed: "70 km/s", delay: "Gecikme Yok", color: "emerald" },
-      { name: "E-5 Beşiktaş Hattı", status: "Kilit", speed: "12 km/s", delay: "+20 Dk Varış", color: "rose" }
+      { name: "15 Temmuz Şehitler K.", status: "Örnek: Akıcı", speed: "65 km/s", note: "Bölgesel senaryo", color: "emerald" },
+      { name: "FSM Köprüsü", status: "Örnek: Yoğun", speed: "25 km/s", note: "Bölgesel senaryo", color: "amber" },
+      { name: "Ümraniye / TEM Hattı", status: "Örnek: Akıcı", speed: "70 km/s", note: "Merkez bölge senaryosu", color: "emerald" },
+      { name: "E-5 Beşiktaş Hattı", status: "Örnek: Ağır", speed: "15 km/s", note: "Bölgesel senaryo", color: "rose" }
     ];
 
     function renderTrafficStatus() {
       const grid = document.getElementById('traffic-status-grid');
       grid.innerHTML = '';
-      trafficData.forEach(t => {
-        const colorMap = {
-          emerald: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
-          amber: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
-          rose: 'border-rose-500/40 text-rose-400 bg-rose-500/10'
-        };
+      const colorMap = {
+        emerald: 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10',
+        amber: 'border-amber-500/40 text-amber-400 bg-amber-500/10',
+        rose: 'border-rose-500/40 text-rose-400 bg-rose-500/10'
+      };
 
+      trafficData.forEach(t => {
         const card = document.createElement('div');
         card.className = "bg-brand-card border border-brand-border p-6 rounded-3xl shadow-xl flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="flex justify-between items-center mb-3">
-              <span class="font-bold text-white text-sm">${t.name}</span>
-              <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-full border ${colorMap[t.color]}">${t.status}</span>
-            </div>
-            <div class="text-xs text-slate-400">Ort. Akış Hızı: <strong class="text-white">${t.speed}</strong></div>
-          </div>
-          <div class="mt-4 pt-3 border-t border-brand-border/40 text-[11px] text-slate-500 flex items-center gap-1.5">
-            <i class="fa-solid fa-clock-rotate-left text-amber-400"></i> ${t.delay}
-          </div>
-        `;
+
+        const topRow = document.createElement('div');
+        const headerDiv = document.createElement('div');
+        headerDiv.className = "flex justify-between items-center gap-2 mb-3";
+
+        const titleEl = document.createElement('span');
+        titleEl.className = "font-bold text-white text-sm";
+        titleEl.textContent = t.name;
+
+        const badgeEl = document.createElement('span');
+        badgeEl.className = `text-[10px] font-extrabold px-2.5 py-1 rounded-full border ${colorMap[t.color]}`;
+        badgeEl.textContent = t.status;
+
+        headerDiv.append(titleEl, badgeEl);
+
+        const speedEl = document.createElement('div');
+        speedEl.className = "text-xs text-slate-400";
+        speedEl.textContent = `Örnek Akış: ${t.speed}`;
+
+        topRow.append(headerDiv, speedEl);
+
+        const footerEl = document.createElement('div');
+        footerEl.className = "mt-4 pt-3 border-t border-brand-border/40 text-[11px] text-slate-500";
+        footerEl.textContent = t.note;
+
+        card.append(topRow, footerEl);
         grid.appendChild(card);
       });
     }
 
-    // 3. ARIZA TEŞHİS ASİSTANI
     const diagData = {
       battery: {
-        title: "Akü veya Şarj Sistemi Arızası",
-        desc: "Marş basıldığında tık sesi gelmesi veya ışıkların zayıflaması akünün bittiğine işaret eder. Mobil aracımız 15 dakikada gelip profesyonel takviye cihazı veya sıfır akü montajı ile aracınızı çalıştırır.",
-        time: "15 Dk",
-        action: "Akü Takviye Ekibi Çağır"
+        title: "Akü veya Şarj Sistemi Kontrolü",
+        desc: "Marş basmıyor veya gösterge ışıkları zayıflıyorsa akü deşarj olmuş olabilir. Kontağı kapatıp güvenli alanda bekleyin ve akü takviye/değişim desteği talep edin.",
+        time: "Öncelikli Destek",
+        action: "Akü Desteği İçin Ara"
       },
       tire: {
-        title: "Lastik Hasarı / Stepne İhtiyacı",
-        desc: "Seyir halindeyken lastiğiniz patladıysa aracı derhal güvenli alana çekin. Mobil lastik aracımız yerinde fitil/yama tamiri veya stepne değişimini hızlıca gerçekleştirir.",
-        time: "20 Dk",
-        action: "Mobil Lastik Servisi Çağır"
+        title: "Lastik Hasarı ve Güvenli Durdurma",
+        desc: "Lastikte ani basınç kaybı veya hasar varsa ani fren yapmadan emniyetli/kenar alana geçin. Fitil, yama, stepne veya yerinde lastik değişimi için bilgi verin.",
+        time: "Öncelikli Destek",
+        action: "Lastik Servisi İçin Ara"
       },
       engine: {
-        title: "Hararet / Motor Aşırı Isınma",
-        desc: "Kaputtan buhar çıkıyorsa aracı hemen stop edin ve radyatör kapağını kesinlikle açmayın! Teknik ekibimiz yerinde su/antifriz ve hortum kontrolleri için yönlendirilir.",
-        time: "25 Dk",
-        action: "Acil Tamir Ekibi Çağır"
+        title: "Hararet / Motor Isı Uyarısı",
+        desc: "Hararet yükseldiğinde veya buhar görüldüğünde aracı güvenli noktada durdurup motoru kapatın. Sıcakken radyatör kapağını açmayın.",
+        time: "Acil Kontrol",
+        action: "Teknik Destek İçin Ara"
       },
       towing: {
-        title: "Oto Çekici & Kurtarıcı İhtiyacı",
-        desc: "Araç şanzıman kilitlenmesi veya yürüyen aksam kırılması durumunda kayar kasa çekicimiz konumunuza sevk edilerek aracınızı dilediğiniz servise nakleder.",
-        time: "30 Dk",
-        action: "Acil Çekici Çağır"
+        title: "Çekici ve Kurtarıcı Yönlendirmesi",
+        desc: "Araç güvenli şekilde hareket edemiyorsa bulunduğu noktayı ve araç tipini belirterek çekici yönlendirmesi için iletişime geçin.",
+        time: "Bölgeye Göre Sevk",
+        action: "Çekici Hattını Ara"
       }
     };
 
     function selectDiagnostic(key) {
       const data = diagData[key];
-      const resPanel = document.getElementById('diagnostic-result');
-      document.getElementById('diag-title').innerText = data.title;
-      document.getElementById('diag-desc').innerText = data.desc;
-      document.getElementById('diag-time').innerText = data.time;
-      document.getElementById('diag-action-btn').innerHTML = `<i class="fa-solid fa-phone"></i> ${data.action}`;
-      resPanel.classList.remove('hidden');
+      if (!data) return;
+      document.getElementById('diag-title').textContent = data.title;
+      document.getElementById('diag-desc').textContent = data.desc;
+      document.getElementById('diag-time').textContent = data.time;
+      document.getElementById('diag-action-btn').innerHTML = `<i class="fa-solid fa-phone"></i> <span>${data.action}</span>`;
+      document.getElementById('diagnostic-result').classList.remove('hidden');
     }
 
-    // 4. FİYAT HESAPLAMA SİMÜLATÖRÜ
     function calculateEstimate() {
       const region = document.getElementById('calcRegion').value;
       const vType = document.getElementById('calcVehicleType').value;
@@ -960,11 +947,11 @@
       const time = document.getElementById('calcTime').value;
 
       let basePrice = 800;
-      let timeEst = "15 - 25 Dk";
+      let timeEst = "15 - 25 Dk (Tahmini)";
 
-      if (region === 'anadolu') { basePrice += 200; timeEst = "20 - 30 Dk"; }
-      else if (region === 'avrupa') { basePrice += 400; timeEst = "30 - 45 Dk"; }
-      else if (region === 'otoyol') { basePrice += 300; timeEst = "20 - 35 Dk"; }
+      if (region === 'anadolu') { basePrice += 200; timeEst = "20 - 35 Dk (Tahmini)"; }
+      else if (region === 'avrupa') { basePrice += 400; timeEst = "30 - 45 Dk (Tahmini)"; }
+      else if (region === 'otoyol') { basePrice += 300; timeEst = "20 - 35 Dk (Tahmini)"; }
 
       if (vType === 'suv') basePrice += 150;
       else if (vType === 'ticari') basePrice += 300;
@@ -975,62 +962,53 @@
 
       if (time === 'gece') basePrice += 250;
 
-      const minPrice = basePrice;
       const maxPrice = basePrice + 350;
+      document.getElementById('calcPriceDisplay').textContent = `${basePrice.toLocaleString('tr-TR')} TL - ${maxPrice.toLocaleString('tr-TR')} TL`;
+      document.getElementById('calcTimeDisplay').textContent = timeEst;
 
-      document.getElementById('calcPriceDisplay').innerText = `${minPrice.toLocaleString('tr-TR')} TL - ${maxPrice.toLocaleString('tr-TR')} TL`;
-      document.getElementById('calcTimeDisplay').innerText = timeEst;
-
-      const waMsg = `Merhaba,%20${region}%20bölgesinde%20${vType}%20araç%20için%20${service}%20hizmeti%20almak%20istiyorum.%20Fiyat:%20${minPrice}%20TL.`;
-      document.getElementById('calcWhatsappBtn').href = `https://wa.me/905325097158?text=${waMsg}`;
+      const waMsg = `Merhaba, ${region} bolgesinde ${vType} arac icin ${service} hizmeti (${time}) hakkinda bilgi almak istiyorum. Tahmini aralik: ${basePrice}-${maxPrice} TL.`;
+      document.getElementById('calcWhatsappBtn').href = `https://wa.me/905325097158?text=${encodeURIComponent(waMsg)}`;
     }
 
-    // 5. GARANTİ SORGULAMA SİSTEMİ
     function handleWarrantySearch(e) {
       e.preventDefault();
-      const plate = document.getElementById('warrantyPlate').value.toUpperCase();
-      const res = document.getElementById('warrantyResult');
-      const txt = document.getElementById('warrantyText');
-
-      txt.innerText = `${plate} plakalı aracınız için 1 Yıllık Parça ve İşçilik Garantisi devam etmektedir. Son Servis Tarihi: 14.10.2026.`;
-      res.classList.remove('hidden');
+      const plate = document.getElementById('warrantyPlate').value.trim().toUpperCase();
+      document.getElementById('warrantyText').textContent = `${plate} plakası için örnek garanti bilgilendirmesi görüntülendi. Canlı kayıt sorgusu için çağrı merkezimizle plakanızı paylaşabilirsiniz.`;
+      document.getElementById('warrantyResult').classList.remove('hidden');
     }
 
-    // 6. S.S.S. ACCORDION
     function toggleFaq(btn) {
       const item = btn.parentElement;
       const isOpen = item.classList.contains('open');
       document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
-      if (!isOpen) {
-        item.classList.add('open');
-      }
+      if (!isOpen) item.classList.add('open');
     }
 
-    // 7. GERÇEKÇİ 60 FPS CANLI HARİTA & SIFIR HATA FLYTO ENGINE
+    // Leaflet Harita (CartoDB Dark Matter - doğal koyu tema)
     const map = L.map('fleetMap', { center: [41.015137, 28.979530], zoom: 10 });
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '&copy; OpenStreetMap'
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap &copy; CARTO'
     }).addTo(map);
 
     const vehicles = [
       {
-        id: 1, name: "1. Araç (Avrupa Yaka)", region: "Şişli / Beşiktaş Hattı", time: "12 dk", color: "#3B82F6", status: "Nöbetçi Serbest",
+        id: 1, name: "1. Bölge Ekibi (Avrupa Yakası)", region: "Şişli / Beşiktaş Hattı", badge: "Bölge 1", color: "#3B82F6", status: "Örnek Rota",
         route: [[41.0600, 28.9870], [41.0520, 28.9910], [41.0450, 29.0010], [41.0550, 28.9950]],
         currentWaypoint: 0, progress: 0
       },
       {
-        id: 2, name: "2. Araç (Batı İstanbul)", region: "Beylikdüzü / Avcılar", time: "18 dk", color: "#10B981", status: "Yolda (Göreve Gidiyor)",
+        id: 2, name: "2. Bölge Ekibi (Batı Hattı)", region: "Beylikdüzü / Avcılar", badge: "Bölge 2", color: "#10B981", status: "Örnek Rota",
         route: [[41.0010, 28.6500], [41.0080, 28.6700], [41.0150, 28.6900], [41.0050, 28.6600]],
         currentWaypoint: 0, progress: 0
       },
       {
-        id: 3, name: "3. Araç (Anadolu Yaka)", region: "Ümraniye / Kadıköy", time: "10 dk", color: "#F59E0B", status: "Müdahale Yapılıyor",
+        id: 3, name: "3. Bölge Ekibi (Anadolu Yakası)", region: "Ümraniye / Kadıköy", badge: "Merkez", color: "#F59E0B", status: "Örnek Rota",
         route: [[40.9900, 29.0250], [41.0100, 29.0600], [41.0250, 29.0830], [41.0050, 29.0400]],
         currentWaypoint: 0, progress: 0
       },
       {
-        id: 4, name: "4. Araç (Doğu İstanbul)", region: "Pendik / Kartal / Tuzla", time: "20 dk", color: "#A855F7", status: "Nöbetçi Serbest",
+        id: 4, name: "4. Bölge Ekibi (Doğu Hattı)", region: "Pendik / Kartal / Tuzla", badge: "Bölge 4", color: "#A855F7", status: "Örnek Rota",
         route: [[40.8750, 29.2300], [40.8900, 29.2100], [40.9100, 29.1800], [40.8800, 29.2200]],
         currentWaypoint: 0, progress: 0
       }
@@ -1041,8 +1019,7 @@
 
     vehicles.forEach(v => {
       const card = document.createElement('div');
-      card.id = `fleet-card-${v.id}`;
-      card.className = `bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition duration-300 shadow-lg cursor-pointer`;
+      card.className = "bg-brand-card border border-brand-border p-5 rounded-2xl flex items-center justify-between hover:border-amber-500/50 transition shadow-lg cursor-pointer";
       card.onclick = () => focusVehicle(v.id);
       card.innerHTML = `
         <div class="flex items-center gap-4">
@@ -1053,11 +1030,11 @@
           <div>
             <div class="font-extrabold text-white text-sm font-heading">${v.name}</div>
             <div class="text-xs text-slate-400">${v.region}</div>
-            <div class="text-[10px] text-emerald-400 font-bold mt-1"><i class="fa-solid fa-circle-dot mr-1"></i> ${v.status}</div>
+            <div class="text-[10px] text-amber-400 font-bold mt-1">${v.status}</div>
           </div>
         </div>
-        <div class="border text-xs font-black px-3.5 py-2 rounded-xl flex items-center gap-1.5" style="border-color: ${v.color}40; color: ${v.color}; background-color: ${v.color}15">
-          <i class="fa-regular fa-clock"></i> ${v.time}
+        <div class="border text-xs font-black px-3.5 py-2 rounded-xl" style="border-color: ${v.color}40; color: ${v.color}; background-color: ${v.color}15">
+          ${v.badge}
         </div>
       `;
       fleetContainer.appendChild(card);
@@ -1066,7 +1043,7 @@
       const customIcon = L.divIcon({
         className: 'vehicle-marker-badge',
         html: `
-          <div class="time-badge" style="background-color: ${v.color};">${v.time}</div>
+          <div class="time-badge" style="background-color: ${v.color};">${v.badge}</div>
           <div class="car-icon-box" id="car-box-${v.id}" style="background-color: ${v.color}; font-size:14px;">
             <i class="fa-solid fa-van-shuttle"></i>
           </div>
@@ -1079,28 +1056,24 @@
       marker.bindPopup(`
         <div style="text-align: center; font-size: 13px; padding: 4px;">
           <strong style="color:${v.color}">${v.name}</strong><br>
-          <span style="color:#aaa; font-size: 11px;">${v.region}</span><br>
-          <span style="color:#10B981; font-size:10px; font-weight:bold;">${v.status}</span><br>
-          <a href="https://wa.me/905325097158?text=Merhaba,%20${v.name}%20ekibinizi%20çağırmak%20istiyorum." target="_blank" style="display:inline-block; margin-top:8px; background:#10B981; color:#fff; padding:5px 12px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:11px;">Ekibi Konuma Çağır</a>
+          <span style="color:#cbd5e1; font-size: 11px;">${v.region}</span><br>
+          <a href="https://wa.me/905325097158?text=${encodeURIComponent('Merhaba, ' + v.region + ' bolgesi icin destek almak istiyorum.')}" target="_blank" rel="noopener noreferrer" style="display:inline-block; margin-top:8px; background:#10B981; color:#fff; padding:5px 12px; border-radius:8px; font-weight:bold; text-decoration:none; font-size:11px;">WhatsApp Destek</a>
         </div>
       `);
       markers.push({ id: v.id, marker, data: v, lat: startPos[0], lng: startPos[1] });
     });
 
-    // Araç Odaklama (Kusursuz FlyTo Animation)
     function focusVehicle(id) {
       const targetItem = markers.find(m => m.id === id);
       if (targetItem) {
-        map.flyTo([targetItem.lat, targetItem.lng], 13, { duration: 1.2 });
+        map.flyTo([targetItem.lat, targetItem.lng], 12, { duration: 1.0 });
         targetItem.marker.openPopup();
-
         document.querySelectorAll('.car-icon-box').forEach(el => el.classList.remove('active-focused'));
         const iconBox = document.getElementById(`car-box-${id}`);
         if (iconBox) iconBox.classList.add('active-focused');
       }
     }
 
-    // 60 FPS Hassas Gerçekçi Hız Algoritması (Gerçek Hızlı Işınlanma Engellendi)
     function animateVehicles() {
       markers.forEach(item => {
         const v = item.data;
@@ -1108,7 +1081,7 @@
         const nextWpIndex = (v.currentWaypoint + 1) % v.route.length;
         const nextWp = v.route[nextWpIndex];
 
-        v.progress += 0.0005; // Hassas ve Yumuşak Hız Katsayısı (Düzeltildi)
+        v.progress += 0.0004;
         if (v.progress >= 1) {
           v.progress = 0;
           v.currentWaypoint = nextWpIndex;
@@ -1116,7 +1089,6 @@
 
         item.lat = currentWp[0] + (nextWp[0] - currentWp[0]) * v.progress;
         item.lng = currentWp[1] + (nextWp[1] - currentWp[1]) * v.progress;
-
         item.marker.setLatLng([item.lat, item.lng]);
       });
 
@@ -1125,19 +1097,12 @@
 
     requestAnimationFrame(animateVehicles);
 
-    // 8. YORUM VE YÖNETİM PANELİ
     let selectedRating = 5;
 
     function highlightStars(count) {
-      const stars = document.querySelectorAll('#starContainer i');
-      stars.forEach((star, index) => {
-        if (index < count) {
-          star.classList.add('text-amber-400');
-          star.classList.remove('text-slate-600');
-        } else {
-          star.classList.remove('text-amber-400');
-          star.classList.add('text-slate-600');
-        }
+      document.querySelectorAll('#starContainer i').forEach((star, index) => {
+        star.classList.toggle('text-amber-400', index < count);
+        star.classList.toggle('text-slate-600', index >= count);
       });
     }
 
@@ -1146,7 +1111,7 @@
     function selectRating(count) {
       selectedRating = count;
       highlightStars(count);
-      document.getElementById('ratingText').innerText = `Seçilen Puan: ${count} / 5 Yıldız`;
+      document.getElementById('ratingText').textContent = `Seçilen Puan: ${count} / 5 Yıldız`;
     }
 
     function renderComments() {
@@ -1155,65 +1120,90 @@
       const approvedList = comments.filter(c => c.approved);
 
       if (approvedList.length === 0) {
-        list.innerHTML = '<div class="col-span-3 text-center text-slate-500 text-xs py-8">Henüz onaylanmış değerlendirme bulunmuyor.</div>';
+        const empty = document.createElement('div');
+        empty.className = "col-span-3 text-center text-slate-500 text-xs py-8";
+        empty.textContent = "Henüz onaylanmış değerlendirme bulunmuyor.";
+        list.appendChild(empty);
         return;
       }
 
       approvedList.forEach(c => {
-        let starsHtml = '';
-        for (let i = 0; i < c.rating; i++) starsHtml += '<i class="fa-solid fa-star"></i>';
-
         const card = document.createElement('div');
         card.className = "bg-brand-card border border-brand-border p-8 rounded-3xl shadow-xl flex flex-col justify-between";
-        card.innerHTML = `
-          <div>
-            <div class="flex justify-between items-center mb-4">
-              <div class="flex text-amber-400 text-xs">${starsHtml}</div>
-              <span class="text-[10px] text-slate-500">${c.date}</span>
-            </div>
-            <p class="text-slate-300 text-xs mb-6 leading-relaxed">"${c.text}"</p>
-          </div>
-          <div class="flex items-center justify-between border-t border-brand-border/40 pt-4">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs">${c.name.substring(0,2).toUpperCase()}</div>
-              <div>
-                <div class="font-bold text-xs text-slate-200">${c.name}</div>
-                <div class="status-badge text-[10px] text-emerald-400 font-medium"><i class="fa-solid fa-circle-check mr-1"></i> Doğrulanmış Müşteri</div>
-              </div>
-            </div>
-          </div>
-        `;
+
+        const top = document.createElement('div');
+        const header = document.createElement('div');
+        header.className = "flex justify-between items-center mb-4";
+
+        const starsWrap = document.createElement('div');
+        starsWrap.className = "flex text-amber-400 text-xs gap-0.5";
+        for (let i = 0; i < Number(c.rating || 5); i++) {
+          const star = document.createElement('i');
+          star.className = "fa-solid fa-star";
+          starsWrap.appendChild(star);
+        }
+
+        const dateSpan = document.createElement('span');
+        dateSpan.className = "text-[10px] text-slate-500";
+        dateSpan.textContent = c.date;
+
+        header.append(starsWrap, dateSpan);
+
+        const bodyP = document.createElement('p');
+        bodyP.className = "text-slate-300 text-xs mb-6 leading-relaxed";
+        bodyP.textContent = `"${c.text}"`;
+
+        top.append(header, bodyP);
+
+        const footer = document.createElement('div');
+        footer.className = "flex items-center gap-3 border-t border-brand-border/40 pt-4";
+
+        const avatar = document.createElement('div');
+        avatar.className = "w-9 h-9 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs";
+        avatar.textContent = String(c.name || 'M').slice(0, 2).toUpperCase();
+
+        const meta = document.createElement('div');
+        const nameDiv = document.createElement('div');
+        nameDiv.className = "font-bold text-xs text-slate-200";
+        nameDiv.textContent = c.name;
+
+        const badgeDiv = document.createElement('div');
+        badgeDiv.className = "text-[10px] text-emerald-400 font-medium";
+        badgeDiv.textContent = `Onaylı · ${c.service || 'Yol Yardım'}`;
+
+        meta.append(nameDiv, badgeDiv);
+        footer.append(avatar, meta);
+        card.append(top, footer);
         list.appendChild(card);
       });
     }
 
     function updateAverageRating() {
       const approvedList = comments.filter(c => c.approved);
-      const totalRating = approvedList.reduce((acc, curr) => acc + curr.rating, 0);
+      const totalRating = approvedList.reduce((acc, curr) => acc + Number(curr.rating || 0), 0);
       const avg = approvedList.length > 0 ? (totalRating / approvedList.length).toFixed(1) : "0.0";
-      document.getElementById('avgScoreDisplay').innerText = avg;
-      document.getElementById('totalReviewCount').innerText = approvedList.length;
+      document.getElementById('avgScoreDisplay').textContent = avg;
+      document.getElementById('totalReviewCount').textContent = String(approvedList.length);
     }
 
     function handleCommentSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('authorName').value;
+      const name = document.getElementById('authorName').value.trim();
       const service = document.getElementById('serviceType').value;
-      const text = document.getElementById('commentText').value;
+      const text = document.getElementById('commentText').value.trim();
+      if (!name || !text) return;
 
-      const newComment = {
+      comments.unshift({
         id: 'comment-' + Date.now(),
-        name: name,
-        service: service,
+        name,
+        service,
         rating: selectedRating,
         date: 'Az önce',
-        text: text,
+        text,
         approved: false
-      };
+      });
 
-      comments.unshift(newComment);
       saveComments();
-
       document.getElementById('commentForm').reset();
       selectRating(5);
       document.getElementById('successMsg').classList.remove('hidden');
@@ -1223,10 +1213,11 @@
     function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
     function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
 
-    function handleAdminLogin(e) {
+    async function handleAdminLogin(e) {
       e.preventDefault();
       const pass = document.getElementById('adminPassword').value;
-      if (pass === 'selman123') {
+      const digest = await sha256Hex(pass);
+      if (digest === ADMIN_PASSWORD_HASH) {
         document.getElementById('adminLoginStep').classList.add('hidden');
         document.getElementById('adminPanelStep').classList.remove('hidden');
         document.getElementById('loginError').classList.add('hidden');
@@ -1248,33 +1239,63 @@
       container.innerHTML = '';
 
       if (comments.length === 0) {
-        container.innerHTML = '<div class="text-center text-slate-500 text-xs py-4">Sistemde yorum yok.</div>';
+        const empty = document.createElement('div');
+        empty.className = "text-center text-slate-500 text-xs py-4";
+        empty.textContent = "Sistemde yorum yok.";
+        container.appendChild(empty);
         return;
       }
 
       comments.forEach(c => {
         const item = document.createElement('div');
         item.className = `p-4 rounded-2xl border ${c.approved ? 'bg-slate-900/40 border-brand-border' : 'bg-amber-500/10 border-amber-500/30'} flex flex-col gap-2`;
-        item.innerHTML = `
-          <div class="flex justify-between items-center">
-            <div class="flex items-center gap-2">
-              <span class="font-bold text-white text-xs">${c.name}</span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full ${c.approved ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">${c.approved ? 'Onaylı' : 'Bekliyor'}</span>
-            </div>
-            <span class="text-[10px] text-amber-400 font-bold">${c.rating} Yıldız</span>
-          </div>
-          <p class="text-slate-300 text-xs">"${c.text}"</p>
-          <div class="flex justify-end gap-2 pt-2 border-t border-brand-border/40">
-            ${!c.approved ? `
-              <button onclick="approveComment('${c.id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1 rounded-lg transition">
-                <i class="fa-solid fa-check mr-1"></i> Onayla
-              </button>
-            ` : ''}
-            <button onclick="deleteComment('${c.id}')" class="bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-[11px] font-bold px-3 py-1 rounded-lg transition">
-              <i class="fa-solid fa-trash mr-1"></i> Sil
-            </button>
-          </div>
-        `;
+
+        const top = document.createElement('div');
+        top.className = "flex justify-between items-center";
+
+        const left = document.createElement('div');
+        left.className = "flex items-center gap-2";
+
+        const authorSpan = document.createElement('span');
+        authorSpan.className = "font-bold text-white text-xs";
+        authorSpan.textContent = c.name;
+
+        const statusSpan = document.createElement('span');
+        statusSpan.className = `text-[10px] font-bold px-2.5 py-0.5 rounded-full ${c.approved ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`;
+        statusSpan.textContent = c.approved ? 'Onaylı' : 'Bekliyor';
+
+        left.append(authorSpan, statusSpan);
+
+        const rateSpan = document.createElement('span');
+        rateSpan.className = "text-[10px] text-amber-400 font-bold";
+        rateSpan.textContent = `${c.rating} Yıldız`;
+
+        top.append(left, rateSpan);
+
+        const textP = document.createElement('p');
+        textP.className = "text-slate-300 text-xs";
+        textP.textContent = `"${c.text}"`;
+
+        const actions = document.createElement('div');
+        actions.className = "flex justify-end gap-2 pt-2 border-t border-brand-border/40";
+
+        if (!c.approved) {
+          const approveBtn = document.createElement('button');
+          approveBtn.type = "button";
+          approveBtn.className = "bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1 rounded-lg transition";
+          approveBtn.textContent = "Onayla";
+          approveBtn.onclick = () => approveComment(c.id);
+          actions.appendChild(approveBtn);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = "button";
+        delBtn.className = "bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-[11px] font-bold px-3 py-1 rounded-lg transition";
+        delBtn.textContent = "Sil";
+        delBtn.onclick = () => deleteComment(c.id);
+        actions.appendChild(delBtn);
+
+        item.append(top, textP, actions);
         container.appendChild(item);
       });
     }
@@ -1289,41 +1310,6 @@
       saveComments();
     }
 
-    // 9. REALTIME TOASTS
-    const fakeActivities = [
-      { name: "Mehmet K.", location: "Kadıköy", service: "Lastik Tamiri" },
-      { name: "Canan T.", location: "Ümraniye", service: "Akü Takviye" },
-      { name: "Burak A.", location: "Beşiktaş", service: "Stepne Değişimi" },
-      { name: "Emre Y.", location: "Ataşehir", service: "Oto Çekici" }
-    ];
-
-    function showRandomToast() {
-      const container = document.getElementById('toastContainer');
-      const item = fakeActivities[Math.floor(Math.random() * fakeActivities.length)];
-
-      const toast = document.createElement('div');
-      toast.className = "bg-brand-card/95 border border-amber-500/40 p-4 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3.5 toast-enter text-xs mb-3";
-      toast.innerHTML = `
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg shrink-0">
-          <i class="fa-solid fa-bell animate-bounce"></i>
-        </div>
-        <div>
-          <div class="font-bold text-white">${item.name} (${item.location})</div>
-          <div class="text-slate-400 text-[11px]">Az önce <span class="text-amber-400 font-semibold">${item.service}</span> hizmeti aldı.</div>
-        </div>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.classList.remove('toast-enter');
-        toast.classList.add('toast-exit');
-        setTimeout(() => toast.remove(), 400);
-      }, 4500);
-    }
-
-    setInterval(showRandomToast, 14000);
-
-    // BAŞLANGIÇ ÇAĞRILARI
     renderTrafficStatus();
     renderComments();
     updateAverageRating();
