@@ -1,0 +1,42 @@
+{
+  "updatedAt": "2026-12-04T20:48:00+03:00",
+  "source": "İstanbul Auto Trafik JSON Beslemesi",
+  "corridors": [
+    {
+      "id": "tem-umraniye",
+      "name": "TEM Ümraniye — Ataşehir — Kavacık",
+      "congestionLevel": 1,
+      "status": "Orta Yoğunluk",
+      "speed": "48 km/s",
+      "note": "JSON beslemesi · Ümraniye-Kavacık aksı",
+      "color": "amber"
+    },
+    {
+      "id": "e5-anadolu",
+      "name": "E-5 Kadıköy — Maltepe — Pendik",
+      "congestionLevel": 2,
+      "status": "Yoğun Akış",
+      "speed": "24 km/s",
+      "note": "JSON beslemesi · Bostancı-Maltepe bandı",
+      "color": "rose"
+    },
+    {
+      "id": "sisli-besiktas",
+      "name": "Şişli — Mecidiyeköy — Beşiktaş",
+      "congestionLevel": 2,
+      "status": "Yoğun Akış",
+      "speed": "19 km/s",
+      "note": "JSON beslemesi · Merkez arter yoğunluğu",
+      "color": "rose"
+    },
+    {
+      "id": "e5-bati",
+      "name": "E-5 Avcılar — Beylikdüzü Hattı",
+      "congestionLevel": 0,
+      "status": "Akıcı Akış",
+      "speed": "66 km/s",
+      "note": "JSON beslemesi · Serbest trafik akışı",
+      "color": "emerald"
+    }
+  ]
+}
